@@ -1,24 +1,24 @@
 # One symbol per line. Lines starting with # are ignored.
 
 # --- Original core (AI / semis / megacap tech) ---
-TSM
-ASML
+# TSM  # T3 ablation
+# ASML  # T3 ablation
 AAPL
 MSFT
 GOOGL
 AMZN
-NVDA
+# NVDA  # T3 ablation
 META
 # TSLA  # CUT: 2026 FCF ~-$8.5B; terminal value rests on unproven Robotaxi/Optimus
-AVGO
-ANET
+# AVGO  # T3 ablation
+# ANET  # T3 ablation
 
 # --- Semis & AI hardware ---
 # AMD   # CUT: no wide moat; no CUDA-equivalent ecosystem lock-in; commoditized CPU/GPU vs NVDA and Intel
 # LRCX  # CUT: capex-cyclical equipment (20-30% revenue swings in down-cycles); KLAC is the stickiest semi equipment name -- keep only one
-KLAC
+# KLAC  # T3 ablation
 # AMAT  # CUT: same cyclicality concern as LRCX; process control (KLAC) has higher switching costs than deposition/etch
-ARM
+# ARM  # T3 ablation
 # QCOM  # CUT: revenue declining ~3% YoY, handsets -13%, Apple in-house modem loss looming
 # TXN   # CUT: industrial/auto analog in multi-year inventory correction; no direct AI exposure; steady dividend compounder but not a growth compounder for a 10yr horizon
 # VRT   # CUT: data center power infra is cyclical capex, not recurring software revenue; no wide moat evidence
