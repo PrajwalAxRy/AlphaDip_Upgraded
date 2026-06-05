@@ -114,6 +114,24 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_combo_atr_no_volume(cls) -> "ScoreConfig":
+        """Combo: legacy + ATR-distance factor + drop volume weight.
+
+        Stacks the two Pareto-frontier ideas from the 42-branch experiment:
+          - E2 (legacy + ATR distance) — winner on Sharpe/MaxDD
+          - D2 (legacy with volume weight dropped) — winner on DSR
+        Hypothesis: extracting both effects gives a strictly better result.
+        """
+        c = cls(profile="legacy_ext")
+        c.legacy_w_range = 0.40
+        c.legacy_w_rsi = 0.40
+        c.legacy_w_trend = 0.20
+        c.legacy_w_volume = 0.0
+        c.legacy_ext_use_atr_dist = True
+        c.legacy_ext_w_atr_dist = 0.20
+        return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
