@@ -12,8 +12,10 @@ from __future__ import annotations
 
 import argparse
 import glob
+import json
 import os
 import sys
+from statistics import pstdev
 
 # Windows consoles default to cp1252, which can't encode the status glyphs (→ ✓ ⏳) used
 # in progress output — force UTF-8 so runs don't crash when stdout is redirected.
@@ -150,15 +152,100 @@ def _search_space() -> list[ScoreConfig]:
     return space
 
 
+def _resolve_config(name: str) -> ScoreConfig:
+    """Resolve a profile name to a ScoreConfig instance. Supports the two built-ins
+    (legacy/improved) plus any classmethod registered on ScoreConfig (e.g. exp_A1)."""
+    fn = getattr(ScoreConfig, name, None)
+    if fn is None or not callable(fn):
+        raise SystemExit(
+            f"Unknown profile/config name: {name!r}. "
+            f"Add a classmethod ScoreConfig.{name}() in score.py."
+        )
+    cfg = fn()
+    if not isinstance(cfg, ScoreConfig):
+        raise SystemExit(f"ScoreConfig.{name}() did not return a ScoreConfig.")
+    return cfg
+
+
+def _wf_json_payload(branch: str, res: dict) -> dict:
+    """Pack walk_forward() output into the machine-readable schema. Adds per-window
+    aggregates (Sharpe series, trade-count series, Sharpe std) needed for ranking."""
+    per_sharpes = [w["oos_metrics"]["sharpe_net"] for w in res.get("windows", [])]
+    per_trades = [w["oos_metrics"]["n_trades"] for w in res.get("windows", [])]
+    per_cagrs = [w["oos_metrics"]["cagr"] for w in res.get("windows", [])]
+    sharpe_std = round(pstdev(per_sharpes), 4) if len(per_sharpes) >= 2 else 0.0
+    dsr = res.get("deflated_sharpe", {}) or {}
+    pbo = res.get("pbo", {}) or {}
+    return {
+        "mode": "walk_forward",
+        "branch": branch,
+        "wf": {
+            "stitched_sharpe": res.get("oos_sharpe"),
+            "dsr": dsr.get("dsr"),
+            "ann_sr": dsr.get("sr"),
+            "pbo": pbo.get("pbo"),
+            "n_windows": res.get("n_windows"),
+            "n_trials": res.get("n_trials"),
+            "per_window_sharpes": per_sharpes,
+            "per_window_sharpe_std": sharpe_std,
+            "per_window_trade_counts": per_trades,
+            "per_window_cagrs": per_cagrs,
+        },
+    }
+
+
+def _compare_json_payload(branch: str, metrics: dict, bench: dict) -> dict:
+    """Pack a single-config compare-mode run into JSON. The "branch" metrics are the
+    config under test; SPY is the benchmark."""
+    irr_branch = metrics.get("irr")
+    irr_spy = bench.get("irr") if bench else None
+    max_dd = metrics.get("max_drawdown") or 0.0
+    sharpe = metrics.get("sharpe_net") or 0.0
+    sharpe_dd = (sharpe / abs(max_dd)) if max_dd else None
+    return {
+        "mode": "compare",
+        "branch": branch,
+        "compare": {
+            "irr_branch": irr_branch,
+            "irr_spy": irr_spy,
+            "irr_alpha": (irr_branch - irr_spy) if (irr_branch is not None and irr_spy is not None) else None,
+            "cagr_branch": metrics.get("cagr"),
+            "cagr_spy": bench.get("cagr") if bench else None,
+            "sharpe": sharpe,
+            "max_dd": max_dd,
+            "sharpe_dd_ratio": round(sharpe_dd, 3) if sharpe_dd is not None else None,
+            "final_equity": metrics.get("final_equity"),
+            "contributed": metrics.get("contributed"),
+            "total_return_on_contrib": metrics.get("total_return_on_contrib"),
+            "n_lots": metrics.get("n_lots"),
+            "n_names": metrics.get("n_names"),
+            "pct_lots_up": metrics.get("pct_lots_up"),
+            "total_costs": metrics.get("total_costs"),
+        },
+    }
+
+
+def _write_json(path: str, payload: dict) -> None:
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2, default=str)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--profile", choices=["legacy", "improved"], default="improved")
+    ap.add_argument("--profile", default="improved",
+                    help="ScoreConfig classmethod name. Built-ins: legacy, improved. "
+                         "Experiment branches register their own (e.g. exp_A1).")
     ap.add_argument("--compare", action="store_true",
                     help="Run legacy + improved side by side vs SPY benchmark.")
     ap.add_argument("--walk-forward", action="store_true")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--max-positions", type=int, default=5)
     ap.add_argument("--holding-days", type=int, default=10)
+    ap.add_argument("--json-out", default=None,
+                    help="Emit machine-readable JSON results to PATH. Schema depends "
+                         "on mode (walk_forward or compare).")
+    ap.add_argument("--branch", default=os.environ.get("EXP_BRANCH", "unnamed"),
+                    help="Branch identifier embedded in the JSON output.")
     args = ap.parse_args()
 
     print("Loading data ...")
@@ -196,6 +283,9 @@ def main() -> None:
                   f"pick={bp['profile']}/bt{bp['buy_threshold']}  "
                   f"IS={w['is_metric']}  OOS: trades={om['n_trades']} sharpe={om['sharpe_net']} cagr={om['cagr']:.1%}")
         print("=" * 64)
+        if args.json_out:
+            _write_json(args.json_out, _wf_json_payload(args.branch, res))
+            print(f"  [json] wrote {args.json_out}")
         return
 
     if args.compare:
@@ -220,9 +310,14 @@ def main() -> None:
         _print_compare(legacy_m, improved_m, bench)
         print("  NOTE: yfinance fundamentals (earnings/shares) are not point-in-time; "
               "backtest may carry survivorship/restatement bias.")
+        if args.json_out:
+            # In compare mode, emit Legacy metrics as the primary "branch" payload.
+            # Use _compare_json_payload schema; downstream tooling reads from here.
+            _write_json(args.json_out, _compare_json_payload(args.branch, legacy_m, bench))
+            print(f"  [json] wrote {args.json_out}")
         return
 
-    cfg = ScoreConfig.legacy() if args.profile == "legacy" else ScoreConfig.improved()
+    cfg = _resolve_config(args.profile)
     print(f"\nRunning single-pass backtest (profile={cfg.profile}) ...")
     trades, equity_df, diag = run_backtest(panels, cfg, exec_cfg)
     print()
@@ -237,6 +332,9 @@ def main() -> None:
                                      pd.DatetimeIndex(equity_df["date"]),
                                      exec_cfg.commission_bps, exec_cfg.slippage_bps)
         _print_bh_metrics(f"BUY & HOLD — {cfg.profile.upper()}", m, bench)
+        if args.json_out:
+            _write_json(args.json_out, _compare_json_payload(args.branch, m, bench))
+            print(f"  [json] wrote {args.json_out}")
     else:
         m = compute_metrics(trades, equity_df)
         _print_metrics(f"BACKTEST — {cfg.profile.upper()}", m)
