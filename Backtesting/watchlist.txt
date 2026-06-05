@@ -1,18 +1,18 @@
-TSM
-ASML
+# TSM  # T3 ablation
+# ASML  # T3 ablation
 AAPL
 MSFT
 GOOGL
 AMZN
-NVDA
+# NVDA  # T3 ablation
 META
-AVGO
-ANET
-KLAC
-ARM
+# AVGO  # T3 ablation
+# ANET  # T3 ablation
+# KLAC  # T3 ablation
+# ARM  # T3 ablation
 SNPS
-CDNS
-PANW
+# CDNS  # T3 ablation
+# PANW  # T3 ablation
 V
 MA
 SPGI
@@ -20,7 +20,7 @@ MCO
 MSCI
 ICE
 FICO
-LLY
+# LLY  # T3 ablation
 ISRG
 COST
 CNSWF
