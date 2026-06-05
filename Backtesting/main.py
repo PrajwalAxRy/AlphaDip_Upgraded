@@ -254,6 +254,17 @@ def main() -> None:
                          "on mode (walk_forward or compare).")
     ap.add_argument("--branch", default=os.environ.get("EXP_BRANCH", "unnamed"),
                     help="Branch identifier embedded in the JSON output.")
+    # Validation-battery overrides (for friction/cadence robustness tests).
+    ap.add_argument("--commission-bps", type=float, default=None,
+                    help="Override ExecConfig.commission_bps (default 1.0).")
+    ap.add_argument("--slippage-bps", type=float, default=None,
+                    help="Override ExecConfig.slippage_bps (default 5.0).")
+    ap.add_argument("--rebalance", default=None,
+                    help="Override ExecConfig.rebalance: weekly | biweekly | custom_weeks.")
+    ap.add_argument("--contribution-per-window", type=float, default=None,
+                    help="Override ExecConfig.contribution_per_window (default 250.0).")
+    ap.add_argument("--week-starts", default=None,
+                    help="Comma-separated day-of-month thresholds for --rebalance=custom_weeks.")
     args = ap.parse_args()
 
     print("Loading data ...")
@@ -269,6 +280,21 @@ def main() -> None:
     print(f"  {len(panels)} panels: {', '.join(list(panels)[:8])}{' ...' if len(panels) > 8 else ''}")
 
     exec_cfg = ExecConfig(max_positions=args.max_positions, holding_days=args.holding_days)
+    # Validation-battery overrides — applied only if flag was supplied.
+    if args.commission_bps is not None:
+        exec_cfg.commission_bps = args.commission_bps
+    if args.slippage_bps is not None:
+        exec_cfg.slippage_bps = args.slippage_bps
+    if args.rebalance is not None:
+        exec_cfg.rebalance = args.rebalance
+    if args.contribution_per_window is not None:
+        exec_cfg.contribution_per_window = args.contribution_per_window
+    if args.week_starts is not None:
+        try:
+            starts = tuple(int(x.strip()) for x in args.week_starts.split(",") if x.strip())
+            exec_cfg.week_starts = starts
+        except ValueError as e:
+            raise SystemExit(f"Bad --week-starts (expected comma-separated ints): {e}")
 
     if args.walk_forward:
         print("\nRunning walk-forward validation (this runs the full search per window) ...")
