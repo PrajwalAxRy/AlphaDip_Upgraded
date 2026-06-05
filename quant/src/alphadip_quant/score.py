@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_B6_improved_no_volgate(cls) -> "ScoreConfig":
+        c = cls(profile="improved"); c.use_volume_gate = False; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
