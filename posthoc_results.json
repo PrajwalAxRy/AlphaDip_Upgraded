@@ -1,0 +1,51 @@
+{
+  "test_6": {
+    "test": "T6-bootstrap-ci",
+    "per_window_sharpes": [
+      2.225,
+      0.297,
+      2.478,
+      1.316,
+      0.356,
+      2.881
+    ],
+    "mean": 1.5922,
+    "ci_90_low": 0.9073,
+    "ci_90_high": 2.2672,
+    "pass": true,
+    "criterion": "90% CI lower bound > 0"
+  },
+  "test_7": {
+    "test": "T7-true-deflation",
+    "n_trials_naive": 6,
+    "n_trials_true": 258,
+    "combo": {
+      "per_window_sharpes": [
+        2.225,
+        0.297,
+        2.478,
+        1.316,
+        0.356,
+        2.881
+      ],
+      "dsr_naive_n6": 0.9545,
+      "dsr_true_n258": 0.5565,
+      "sr_annualized": 22.8303
+    },
+    "e2": {
+      "per_window_sharpes": [
+        1.845,
+        -0.789,
+        2.558,
+        1.356,
+        1.027,
+        2.86
+      ],
+      "dsr_naive_n6": 0.702,
+      "dsr_true_n258": 0.1544,
+      "sr_annualized": 17.9006
+    },
+    "pass": true,
+    "criterion": "Combo's true-deflated DSR > E2's true-deflated DSR"
+  }
+}

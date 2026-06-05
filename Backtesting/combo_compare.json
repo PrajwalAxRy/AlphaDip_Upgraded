@@ -1,0 +1,21 @@
+{
+  "mode": "compare",
+  "branch": "exp_combo_atr_no_volume",
+  "compare": {
+    "irr_branch": 0.2012,
+    "irr_spy": 0.1393,
+    "irr_alpha": 0.06189999999999998,
+    "cagr_branch": 0.2493,
+    "cagr_spy": 0.1442,
+    "sharpe": 0.898,
+    "max_dd": -0.492,
+    "sharpe_dd_ratio": 1.825,
+    "final_equity": 99877.61,
+    "contributed": 45750.0,
+    "total_return_on_contrib": 1.1831,
+    "n_lots": 275,
+    "n_names": 26,
+    "pct_lots_up": 0.4182,
+    "total_costs": 27.19
+  }
+}
