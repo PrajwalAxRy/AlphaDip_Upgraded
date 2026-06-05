@@ -1,15 +1,15 @@
-TSM
-ASML
+# TSM  # T3 ablation
+# ASML  # T3 ablation
 AAPL
 MSFT
 GOOGL
 AMZN
-NVDA
+# NVDA  # T3 ablation
 META
-AVGO
-ANET
-KLAC
-ARM
+# AVGO  # T3 ablation
+# ANET  # T3 ablation
+# KLAC  # T3 ablation
+# ARM  # T3 ablation
 SNPS
 CDNS
 PANW
