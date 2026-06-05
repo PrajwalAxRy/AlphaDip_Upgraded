@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_C2_improved_ibs_only(cls) -> "ScoreConfig":
+        c = cls(profile="improved"); c.w_ibs = 1.0; c.w_rsi2 = 0.0; c.w_atr_dist = 0.0; c.w_range = 0.0; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
