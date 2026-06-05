@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_I1_momentum_confirm(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.legacy_ext_use_momentum_confirm = True; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
