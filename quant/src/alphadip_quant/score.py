@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_E3_legacy_required_pullback(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.legacy_ext_use_required_pullback = True; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
