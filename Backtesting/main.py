@@ -15,7 +15,15 @@ import glob
 import json
 import os
 import sys
+from pathlib import Path
 from statistics import pstdev
+
+# Prefer the worktree-local alphadip_quant package over any pip-installed copy. This
+# lets the multi-branch experiment harness fan out parallel agents in separate git
+# worktrees, each with its own modified quant/src/, without polluting a global env.
+_QUANT_SRC = Path(__file__).resolve().parent.parent / "quant" / "src"
+if _QUANT_SRC.exists() and str(_QUANT_SRC) not in sys.path:
+    sys.path.insert(0, str(_QUANT_SRC))
 
 # Windows consoles default to cp1252, which can't encode the status glyphs (→ ✓ ⏳) used
 # in progress output — force UTF-8 so runs don't crash when stdout is redirected.
