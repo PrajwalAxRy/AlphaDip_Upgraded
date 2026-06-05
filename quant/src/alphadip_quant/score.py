@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_F2_aggressive_combo(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.buy_threshold = 55.0; c.legacy_ext_use_spy_residual = True; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
