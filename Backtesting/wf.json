@@ -2,36 +2,36 @@
   "mode": "walk_forward",
   "branch": "v2_t3_drop_aisemis",
   "wf": {
-    "stitched_sharpe": 1.359,
-    "dsr": 0.9734,
-    "ann_sr": 1.3594,
+    "stitched_sharpe": 1.152,
+    "dsr": 0.922,
+    "ann_sr": 1.1524,
     "pbo": null,
     "n_windows": 6,
     "n_trials": 6,
     "per_window_sharpes": [
-      2.225,
-      0.297,
-      2.478,
-      1.316,
-      0.356,
-      2.881
+      2.041,
+      0.464,
+      2.536,
+      1.314,
+      0.287,
+      1.59
     ],
-    "per_window_sharpe_std": 1.0106,
+    "per_window_sharpe_std": 0.8016,
     "per_window_trade_counts": [
-      32,
-      42,
-      35,
-      27,
-      41,
-      22
+      28,
+      39,
+      30,
+      24,
+      40,
+      20
     ],
     "per_window_cagrs": [
-      0.4037,
-      0.0447,
-      0.468,
-      0.2915,
-      0.0586,
-      1.0495
+      0.3431,
+      0.0902,
+      0.4584,
+      0.2777,
+      0.0413,
+      0.2593
     ]
   }
 }

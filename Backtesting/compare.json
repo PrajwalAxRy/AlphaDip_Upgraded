@@ -1,0 +1,21 @@
+{
+  "mode": "compare",
+  "branch": "v2_t3_drop_aisemis",
+  "compare": {
+    "irr_branch": 0.1634,
+    "irr_spy": 0.1393,
+    "irr_alpha": 0.024099999999999983,
+    "cagr_branch": 0.2117,
+    "cagr_spy": 0.1442,
+    "sharpe": 0.935,
+    "max_dd": -0.2909,
+    "sharpe_dd_ratio": 3.214,
+    "final_equity": 86174.26,
+    "contributed": 45750.0,
+    "total_return_on_contrib": 0.8836,
+    "n_lots": 242,
+    "n_names": 19,
+    "pct_lots_up": 0.4711,
+    "total_costs": 27.17
+  }
+}
