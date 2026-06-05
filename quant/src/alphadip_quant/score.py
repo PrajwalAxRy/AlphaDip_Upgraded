@@ -114,6 +114,14 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_A4_legacy_bt70(cls) -> "ScoreConfig":
+        c = cls(profile="legacy"); c.buy_threshold = 70.0; return c
+
+    @classmethod
+    def exp_C1_improved_rsi2_only(cls) -> "ScoreConfig":
+        c = cls(profile="improved"); c.w_ibs = 0.0; c.w_atr_dist = 0.0; c.w_range = 0.0; c.w_rsi2 = 1.0; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)

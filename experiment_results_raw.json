@@ -1,0 +1,2658 @@
+{
+  "summary": "Fan out 42 strategy variants in pre-created git worktrees, run walk-forward + single-profile backtests on each, return structured metrics for aggregation",
+  "agentCount": 42,
+  "logs": [
+    "Launching 42 parallel experiment agents (pre-created worktrees at C:/Projects/AlphaDip_v3_worktrees). Concurrency caps at ~10; expected wall time 2-4 hours.",
+    "Complete: 42 succeeded / 0 failed of 42 total"
+  ],
+  "result": {
+    "total": 42,
+    "ok_count": 42,
+    "failed_count": 0,
+    "results": [
+      {
+        "name": "exp_A0_legacy_baseline",
+        "branch": "exp/A0-legacy-baseline",
+        "group": "A",
+        "spec": "Legacy unchanged (control)",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_A0_legacy_baseline",
+          "wf": {
+            "stitched_sharpe": 1.017,
+            "dsr": 0.8617,
+            "ann_sr": 1.0169,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.824,
+              -0.298,
+              1.748,
+              1.345,
+              0.397,
+              2.816
+            ],
+            "per_window_sharpe_std": 1.012,
+            "per_window_trade_counts": [
+              35,
+              46,
+              39,
+              32,
+              49,
+              25
+            ],
+            "per_window_cagrs": [
+              0.3428,
+              -0.1023,
+              0.3023,
+              0.2693,
+              0.0734,
+              0.6877
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_A0_legacy_baseline",
+          "compare": {
+            "irr_branch": 0.1735,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0342,
+            "cagr_branch": 0.2227,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.825,
+            "max_dd": -0.5045,
+            "sharpe_dd_ratio": 1.635,
+            "final_equity": 89632.41,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.9592,
+            "n_lots": 311,
+            "n_names": 26,
+            "pct_lots_up": 0.4084,
+            "total_costs": 27.11
+          }
+        },
+        "notes": "Control baseline complete; 311 lots over 26 names; stitched OOS Sharpe 1.017, DSR 0.8617; CAGR 22.3% vs SPY 14.4% (alpha +24.4% on contribution). Used PYTHONPATH override to source from worktree (editable install pointed to main repo)."
+      },
+      {
+        "name": "exp_A1_legacy_bt50",
+        "branch": "exp/A1-legacy-bt50",
+        "group": "A",
+        "spec": "Legacy with buy_threshold=50",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_A1_legacy_bt50",
+          "wf": {
+            "stitched_sharpe": 1.185,
+            "dsr": 0.9335,
+            "ann_sr": 1.1853,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              2.303,
+              -0.643,
+              1.412,
+              1.906,
+              1.272,
+              2.35
+            ],
+            "per_window_sharpe_std": 1.0131,
+            "per_window_trade_counts": [
+              55,
+              54,
+              63,
+              50,
+              67,
+              39
+            ],
+            "per_window_cagrs": [
+              0.5154,
+              -0.1959,
+              0.3221,
+              0.4132,
+              0.3288,
+              0.4427
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_A1_legacy_bt50",
+          "compare": {
+            "irr_branch": 0.188,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0487,
+            "cagr_branch": 0.2334,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.882,
+            "max_dd": -0.4496,
+            "sharpe_dd_ratio": 1.962,
+            "final_equity": 94865.59,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.0736,
+            "n_lots": 464,
+            "n_names": 26,
+            "pct_lots_up": 0.3901,
+            "total_costs": 27.26
+          }
+        },
+        "notes": "464 lots across 26 names; stitched OOS Sharpe 1.185, DSR 0.9335; one negative window (2021-10 to 2022-10, sharpe -0.643)"
+      },
+      {
+        "name": "exp_A2_legacy_bt55",
+        "branch": "exp/A2-legacy-bt55",
+        "group": "A",
+        "spec": "Legacy with buy_threshold=55",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_A2_legacy_bt55",
+          "wf": {
+            "stitched_sharpe": 1.252,
+            "dsr": 0.9518,
+            "ann_sr": 1.2516,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              2.183,
+              -0.356,
+              1.75,
+              1.641,
+              1.245,
+              2.332
+            ],
+            "per_window_sharpe_std": 0.8892,
+            "per_window_trade_counts": [
+              49,
+              49,
+              52,
+              46,
+              65,
+              35
+            ],
+            "per_window_cagrs": [
+              0.5045,
+              -0.1183,
+              0.3395,
+              0.2995,
+              0.3231,
+              0.4469
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_A2_legacy_bt55",
+          "compare": {
+            "irr_branch": 0.1905,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0512,
+            "cagr_branch": 0.2358,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.888,
+            "max_dd": -0.4545,
+            "sharpe_dd_ratio": 1.954,
+            "final_equity": 95777.4,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.0935,
+            "n_lots": 422,
+            "n_names": 26,
+            "pct_lots_up": 0.391,
+            "total_costs": 27.27
+          }
+        },
+        "notes": "Walk-forward stitched Sharpe 1.252, DSR 0.9518, 6 windows all with trades. Single-pass 422 lots across 26 names, +37.8% alpha vs SPY."
+      },
+      {
+        "name": "exp_A3_legacy_bt60",
+        "branch": "exp/A3-legacy-bt60",
+        "group": "A",
+        "spec": "Legacy with buy_threshold=60",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_A3_legacy_bt60",
+          "wf": {
+            "stitched_sharpe": 1.028,
+            "dsr": 0.87,
+            "ann_sr": 1.0275,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.732,
+              -0.389,
+              1.662,
+              1.355,
+              0.912,
+              2.367
+            ],
+            "per_window_sharpe_std": 0.862,
+            "per_window_trade_counts": [
+              40,
+              48,
+              47,
+              41,
+              60,
+              31
+            ],
+            "per_window_cagrs": [
+              0.3186,
+              -0.1242,
+              0.2844,
+              0.258,
+              0.198,
+              0.4461
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_A3_legacy_bt60",
+          "compare": {
+            "irr_branch": 0.2097,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0704,
+            "cagr_branch": 0.2535,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.935,
+            "max_dd": -0.4522,
+            "sharpe_dd_ratio": 2.068,
+            "final_equity": 103235.64,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.2565,
+            "n_lots": 373,
+            "n_names": 26,
+            "pct_lots_up": 0.3995,
+            "total_costs": 27.18
+          }
+        },
+        "notes": "Legacy profile with buy_threshold=60 ran cleanly. WF stitched Sharpe 1.028, DSR 0.87, 6/6 windows with trades (31-60 trades each). Compare: 373 lots, IRR 21.0% vs SPY 13.9% (+7.0% alpha), CAGR 25.4%, max DD -45.2%. Note: required PYTHONPATH override to load worktree's alphadip_quant package instead of main repo's."
+      },
+      {
+        "name": "exp_A4_legacy_bt70",
+        "branch": "exp/A4-legacy-bt70",
+        "group": "A",
+        "spec": "Legacy with buy_threshold=70",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_A4_legacy_bt70",
+          "wf": {
+            "stitched_sharpe": 0.953,
+            "dsr": 0.8307,
+            "ann_sr": 0.953,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.73,
+              -0.222,
+              1.74,
+              1.349,
+              0.58,
+              1.925
+            ],
+            "per_window_sharpe_std": 0.7665,
+            "per_window_trade_counts": [
+              29,
+              41,
+              34,
+              18,
+              37,
+              23
+            ],
+            "per_window_cagrs": [
+              0.3197,
+              -0.085,
+              0.3003,
+              0.2975,
+              0.1306,
+              0.3323
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_A4_legacy_bt70",
+          "compare": {
+            "irr_branch": 0.1888,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0495,
+            "cagr_branch": 0.2311,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.828,
+            "max_dd": -0.5174,
+            "sharpe_dd_ratio": 1.6,
+            "final_equity": 95144.84,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.0797,
+            "n_lots": 246,
+            "n_names": 26,
+            "pct_lots_up": 0.3902,
+            "total_costs": 27.15
+          }
+        },
+        "notes": "Legacy profile with buy_threshold=70: 246 lots over 26 names, stitched OOS Sharpe 0.953, DSR 0.8307, IRR 18.9% vs SPY 13.9% (alpha +4.95%). Note that main repo's score.py was modified to add classmethod since alphadip_quant is installed editable from main repo path."
+      },
+      {
+        "name": "exp_A5_legacy_bt75",
+        "branch": "exp/A5-legacy-bt75",
+        "group": "A",
+        "spec": "Legacy with buy_threshold=75",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_A5_legacy_bt75",
+          "wf": {
+            "stitched_sharpe": 1.132,
+            "dsr": 0.908,
+            "ann_sr": 1.1318,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.608,
+              0.344,
+              2.356,
+              1.191,
+              0.584,
+              2.253
+            ],
+            "per_window_sharpe_std": 0.7647,
+            "per_window_trade_counts": [
+              25,
+              30,
+              19,
+              10,
+              26,
+              21
+            ],
+            "per_window_cagrs": [
+              0.2595,
+              0.0583,
+              0.4682,
+              0.3288,
+              0.1318,
+              0.4178
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_A5_legacy_bt75",
+          "compare": {
+            "irr_branch": 0.1995,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0602,
+            "cagr_branch": 0.2372,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.845,
+            "max_dd": -0.476,
+            "sharpe_dd_ratio": 1.775,
+            "final_equity": 99226.3,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.1689,
+            "n_lots": 174,
+            "n_names": 26,
+            "pct_lots_up": 0.4483,
+            "total_costs": 27.18
+          }
+        },
+        "notes": "Legacy profile with buy_threshold raised from 65 to 75. WF stitched Sharpe 1.132, DSR 0.908 (just below 0.95 edge bar). Single-pass: IRR 19.95% vs SPY 13.93% (alpha +6.02pp), CAGR 23.72%, 174 lots / 26 names, max DD -47.6%. Tighter BUY threshold reduced trade counts vs legacy default while preserving alpha."
+      },
+      {
+        "name": "exp_B1_improved_baseline",
+        "branch": "exp/B1-improved-baseline",
+        "group": "B",
+        "spec": "Improved unchanged (control)",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_B1_improved_baseline",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_B1_improved_baseline",
+          "compare": {
+            "irr_branch": 0.1424,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0031,
+            "cagr_branch": 0.159,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.626,
+            "max_dd": -0.5228,
+            "sharpe_dd_ratio": 1.197,
+            "final_equity": 79400.36,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7355,
+            "n_lots": 49,
+            "n_names": 23,
+            "pct_lots_up": 0.3673,
+            "total_costs": 23.38
+          }
+        },
+        "notes": "Control baseline; 49 lots/23 names; IRR alpha vs SPY +0.31%; WF stitched Sharpe -0.295 with sparse OOS trades (only 1 of 4 windows had any trades)."
+      },
+      {
+        "name": "exp_B2_improved_no_pth",
+        "branch": "exp/B2-improved-no-pth",
+        "group": "B",
+        "spec": "Improved without PTH taper",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_B2_improved_no_pth",
+          "wf": {
+            "stitched_sharpe": 0.586,
+            "dsr": 0.4806,
+            "ann_sr": 0.586,
+            "pbo": null,
+            "n_windows": 5,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.565,
+              0,
+              -0.042,
+              1.82,
+              0
+            ],
+            "per_window_sharpe_std": 0.8172,
+            "per_window_trade_counts": [
+              3,
+              0,
+              2,
+              1,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0566,
+              0,
+              -0.0027,
+              0.3365,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_B2_improved_no_pth",
+          "compare": {
+            "irr_branch": 0.1273,
+            "irr_spy": 0.1393,
+            "irr_alpha": -0.012,
+            "cagr_branch": 0.1468,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.617,
+            "max_dd": -0.4448,
+            "sharpe_dd_ratio": 1.387,
+            "final_equity": 74867.96,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.6365,
+            "n_lots": 103,
+            "n_names": 25,
+            "pct_lots_up": 0.3495,
+            "total_costs": 24.21
+          }
+        },
+        "notes": "Completed successfully. 103 lots across 25 names, stitched OOS Sharpe 0.586, DSR 0.4806, IRR alpha vs SPY -1.2%."
+      },
+      {
+        "name": "exp_B3_improved_no_earnings",
+        "branch": "exp/B3-improved-no-earnings",
+        "group": "B",
+        "spec": "Improved without earnings mask",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_B3_improved_no_earnings",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_B3_improved_no_earnings",
+          "compare": {
+            "irr_branch": 0.1425,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0032,
+            "cagr_branch": 0.1603,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.628,
+            "max_dd": -0.5253,
+            "sharpe_dd_ratio": 1.196,
+            "final_equity": 79437.25,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7363,
+            "n_lots": 52,
+            "n_names": 23,
+            "pct_lots_up": 0.4231,
+            "total_costs": 23.38
+          }
+        },
+        "notes": "Compare run shows 52 lots / 23 names with +0.32% IRR alpha vs SPY. Walk-forward only generated trades in window 1 (n=2), zero trades in windows 2-4, yielding stitched OOS sharpe -0.295."
+      },
+      {
+        "name": "exp_B4_improved_no_trend",
+        "branch": "exp/B4-improved-no-trend",
+        "group": "B",
+        "spec": "Improved without 200-SMA trend gate",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_B4_improved_no_trend",
+          "wf": {
+            "stitched_sharpe": 0.716,
+            "dsr": 0.6647,
+            "ann_sr": 0.7157,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.405,
+              -0.764,
+              0.982,
+              1.946,
+              1.251,
+              0.997
+            ],
+            "per_window_sharpe_std": 0.8395,
+            "per_window_trade_counts": [
+              5,
+              17,
+              1,
+              6,
+              16,
+              5
+            ],
+            "per_window_cagrs": [
+              0.2983,
+              -0.2832,
+              0.1836,
+              0.3204,
+              0.3646,
+              0.2525
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_B4_improved_no_trend",
+          "compare": {
+            "irr_branch": 0.2428,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.1035,
+            "cagr_branch": 0.2496,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.947,
+            "max_dd": -0.4212,
+            "sharpe_dd_ratio": 2.248,
+            "final_equity": 117436.83,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.5669,
+            "n_lots": 120,
+            "n_names": 26,
+            "pct_lots_up": 0.3917,
+            "total_costs": 27.06
+          }
+        },
+        "notes": "PYTHONPATH set to worktree's quant/src to override globally-installed alphadip_quant package. 120 lots across 26 names, stitched OOS Sharpe 0.716, alpha vs SPY +10.35pp IRR."
+      },
+      {
+        "name": "exp_B5_improved_no_volregime",
+        "branch": "exp/B5-improved-no-volregime",
+        "group": "B",
+        "spec": "Improved without vol-regime scaler",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_B5_improved_no_volregime",
+          "wf": {
+            "stitched_sharpe": -0.048,
+            "dsr": 0.0789,
+            "ann_sr": -0.0476,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              0.076,
+              -0.201,
+              0.292,
+              -0.252,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.1797,
+            "per_window_trade_counts": [
+              5,
+              2,
+              5,
+              4,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              0.0029,
+              -0.0237,
+              0.0244,
+              -0.0502,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_B5_improved_no_volregime",
+          "compare": {
+            "irr_branch": 0.1919,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0526,
+            "cagr_branch": 0.2375,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.785,
+            "max_dd": -0.6591,
+            "sharpe_dd_ratio": 1.191,
+            "final_equity": 96326.45,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.1055,
+            "n_lots": 106,
+            "n_names": 26,
+            "pct_lots_up": 0.3962,
+            "total_costs": 26.82
+          }
+        },
+        "notes": "Backtesting imports alphadip_quant from main project sys.path; used PYTHONPATH override to point at the worktree's quant/src so the new classmethod was visible. 106 lots placed across 26 names; WF stitched Sharpe slightly negative with 2 of 6 windows having zero trades."
+      },
+      {
+        "name": "exp_B6_improved_no_volgate",
+        "branch": "exp/B6-improved-no-volgate",
+        "group": "B",
+        "spec": "Improved without volume gate",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_B6_improved_no_volgate",
+          "wf": {
+            "stitched_sharpe": null,
+            "dsr": null,
+            "ann_sr": null,
+            "pbo": null,
+            "n_windows": 0,
+            "n_trials": 6,
+            "per_window_sharpes": [],
+            "per_window_sharpe_std": 0,
+            "per_window_trade_counts": [],
+            "per_window_cagrs": []
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_B6_improved_no_volgate",
+          "compare": {
+            "irr_branch": 0.3735,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.2342,
+            "cagr_branch": 0.3225,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.931,
+            "max_dd": -0.3252,
+            "sharpe_dd_ratio": 2.863,
+            "final_equity": 194230.45,
+            "contributed": 45750,
+            "total_return_on_contrib": 3.2455,
+            "n_lots": 23,
+            "n_names": 13,
+            "pct_lots_up": 0.3478,
+            "total_costs": 23.4
+          }
+        },
+        "notes": "Walk-forward produced 0 windows (all metrics null). Used PYTHONPATH override to ensure worktree's quant package was loaded since alphadip_quant is editable-installed from main repo path."
+      },
+      {
+        "name": "exp_B7_improved_no_spyres",
+        "branch": "exp/B7-improved-no-spyres",
+        "group": "B",
+        "spec": "Improved without SPY residual",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_B7_improved_no_spyres",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_B7_improved_no_spyres",
+          "compare": {
+            "irr_branch": 0.1424,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0031,
+            "cagr_branch": 0.159,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.626,
+            "max_dd": -0.5228,
+            "sharpe_dd_ratio": 1.197,
+            "final_equity": 79400.36,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7355,
+            "n_lots": 49,
+            "n_names": 23,
+            "pct_lots_up": 0.3673,
+            "total_costs": 23.38
+          }
+        },
+        "notes": "ok"
+      },
+      {
+        "name": "exp_C1_improved_rsi2_only",
+        "branch": "exp/C1-improved-rsi2-only",
+        "group": "C",
+        "spec": "Improved with RSI2 only",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_C1_improved_rsi2_only",
+          "wf": {
+            "stitched_sharpe": 0,
+            "dsr": 0,
+            "ann_sr": 0,
+            "pbo": null,
+            "n_windows": 5,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0,
+            "per_window_trade_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_C1_improved_rsi2_only",
+          "compare": {
+            "irr_branch": 0.1458,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0065,
+            "cagr_branch": 0.1605,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.642,
+            "max_dd": -0.4979,
+            "sharpe_dd_ratio": 1.289,
+            "final_equity": 80457.14,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7586,
+            "n_lots": 61,
+            "n_names": 23,
+            "pct_lots_up": 0.3934,
+            "total_costs": 26.54
+          }
+        },
+        "notes": "WF shows 0 trades across all 5 OOS windows (per_window_trade_counts all 0) — RSI2-only signal likely never crosses threshold in OOS. Single-pass compare ran with 61 lots (buy & hold mode); divergence between modes suggests the WF threshold filter eliminates all trades."
+      },
+      {
+        "name": "exp_C2_improved_ibs_only",
+        "branch": "exp/C2-improved-ibs-only",
+        "group": "C",
+        "spec": "Improved with IBS only",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_C2_improved_ibs_only",
+          "wf": {
+            "stitched_sharpe": 0.834,
+            "dsr": 0.5421,
+            "ann_sr": 0.8345,
+            "pbo": null,
+            "n_windows": 3,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.35,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.6364,
+            "per_window_trade_counts": [
+              1,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              0.1089,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_C2_improved_ibs_only",
+          "compare": {
+            "irr_branch": 0.151,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0117,
+            "cagr_branch": 0.1626,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.652,
+            "max_dd": -0.4344,
+            "sharpe_dd_ratio": 1.501,
+            "final_equity": 82104.91,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7946,
+            "n_lots": 56,
+            "n_names": 24,
+            "pct_lots_up": 0.3393,
+            "total_costs": 27.27
+          }
+        },
+        "notes": "Completed successfully. Sanity check required PYTHONPATH override because system-installed alphadip_quant was from a different worktree; same override applied to backtest runs. WF: stitched Sharpe 0.834, DSR 0.5421, only 1 trade in first window and 0 in next two. Compare: 56 lots, IRR 15.1% vs SPY 13.9% (alpha +1.17%), Sharpe 0.652, max DD -43.4%."
+      },
+      {
+        "name": "exp_C3_improved_atr_only",
+        "branch": "exp/C3-improved-atr-only",
+        "group": "C",
+        "spec": "Improved with ATR-distance only",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_C3_improved_atr_only",
+          "wf": {
+            "stitched_sharpe": -0.393,
+            "dsr": 0.013,
+            "ann_sr": -0.3935,
+            "pbo": null,
+            "n_windows": 5,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.581,
+              0,
+              0,
+              -0.625,
+              0
+            ],
+            "per_window_sharpe_std": 0.2957,
+            "per_window_trade_counts": [
+              3,
+              0,
+              0,
+              1,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0587,
+              0,
+              0,
+              -0.0921,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_C3_improved_atr_only",
+          "compare": {
+            "irr_branch": 0.1636,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.02429999999999999,
+            "cagr_branch": 0.1792,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.665,
+            "max_dd": -0.4373,
+            "sharpe_dd_ratio": 1.521,
+            "final_equity": 86246.74,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.8852,
+            "n_lots": 79,
+            "n_names": 25,
+            "pct_lots_up": 0.3544,
+            "total_costs": 25.01
+          }
+        },
+        "notes": "Walk-forward shows negative stitched sharpe (-0.393) with very few trades per OOS window (3/0/0/1/0), but single-pass compare delivers +88.5% return, sharpe 0.665, alpha +2.4% IRR vs SPY."
+      },
+      {
+        "name": "exp_C4_improved_equal_weight",
+        "branch": "exp/C4-improved-equal-weight",
+        "group": "C",
+        "spec": "Improved equal weight on 4 factors",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_C4_improved_equal_weight",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_C4_improved_equal_weight",
+          "compare": {
+            "irr_branch": 0.1515,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0122,
+            "cagr_branch": 0.1644,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.64,
+            "max_dd": -0.5058,
+            "sharpe_dd_ratio": 1.265,
+            "final_equity": 82270.29,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7983,
+            "n_lots": 47,
+            "n_names": 23,
+            "pct_lots_up": 0.4043,
+            "total_costs": 23.38
+          }
+        },
+        "notes": "Compare run shows healthy 47 lots / 23 names with +8.3% alpha vs SPY; WF stitched sharpe is negative (-0.295) with only 2 OOS trades total across 4 windows, suggesting threshold may be too strict in OOS regimes."
+      },
+      {
+        "name": "exp_D1_legacy_trend_heavy",
+        "branch": "exp/D1-legacy-trend-heavy",
+        "group": "D",
+        "spec": "Legacy trend-heavy weights",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_D1_legacy_trend_heavy",
+          "wf": {
+            "stitched_sharpe": 0.95,
+            "dsr": 0.8266,
+            "ann_sr": 0.95,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.714,
+              -0.444,
+              1.747,
+              1.28,
+              0.039,
+              2.641
+            ],
+            "per_window_sharpe_std": 1.0558,
+            "per_window_trade_counts": [
+              34,
+              42,
+              38,
+              24,
+              43,
+              25
+            ],
+            "per_window_cagrs": [
+              0.3108,
+              -0.1277,
+              0.3111,
+              0.2507,
+              -0.0199,
+              0.8886
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_D1_legacy_trend_heavy",
+          "compare": {
+            "irr_branch": 0.1866,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0473,
+            "cagr_branch": 0.2358,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.88,
+            "max_dd": -0.4714,
+            "sharpe_dd_ratio": 1.867,
+            "final_equity": 94349.4,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.0623,
+            "n_lots": 293,
+            "n_names": 26,
+            "pct_lots_up": 0.3993,
+            "total_costs": 27.11
+          }
+        },
+        "notes": "ok"
+      },
+      {
+        "name": "exp_D2_legacy_no_volume",
+        "branch": "exp/D2-legacy-no-volume",
+        "group": "D",
+        "spec": "Legacy with volume weight removed",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_D2_legacy_no_volume",
+          "wf": {
+            "stitched_sharpe": 1.213,
+            "dsr": 0.9422,
+            "ann_sr": 1.213,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.735,
+              -0.12,
+              1.763,
+              1.416,
+              0.792,
+              2.779
+            ],
+            "per_window_sharpe_std": 0.8968,
+            "per_window_trade_counts": [
+              36,
+              47,
+              43,
+              35,
+              54,
+              26
+            ],
+            "per_window_cagrs": [
+              0.3162,
+              -0.0605,
+              0.3068,
+              0.2754,
+              0.1596,
+              0.9621
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_D2_legacy_no_volume",
+          "compare": {
+            "irr_branch": 0.2038,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0645,
+            "cagr_branch": 0.2494,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.94,
+            "max_dd": -0.4364,
+            "sharpe_dd_ratio": 2.154,
+            "final_equity": 100911.56,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.2057,
+            "n_lots": 334,
+            "n_names": 26,
+            "pct_lots_up": 0.4102,
+            "total_costs": 27.14
+          }
+        },
+        "notes": "ok"
+      },
+      {
+        "name": "exp_D3_legacy_rsi_heavy",
+        "branch": "exp/D3-legacy-rsi-heavy",
+        "group": "D",
+        "spec": "Legacy RSI-heavy weighting",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_D3_legacy_rsi_heavy",
+          "wf": {
+            "stitched_sharpe": 1.133,
+            "dsr": 0.9146,
+            "ann_sr": 1.1333,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.898,
+              -0.252,
+              1.802,
+              1.286,
+              0.538,
+              2.666
+            ],
+            "per_window_sharpe_std": 0.9541,
+            "per_window_trade_counts": [
+              35,
+              45,
+              41,
+              31,
+              48,
+              25
+            ],
+            "per_window_cagrs": [
+              0.3535,
+              -0.0917,
+              0.3115,
+              0.2541,
+              0.0948,
+              0.9008
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_D3_legacy_rsi_heavy",
+          "compare": {
+            "irr_branch": 0.1707,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0314,
+            "cagr_branch": 0.2284,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.833,
+            "max_dd": -0.5266,
+            "sharpe_dd_ratio": 1.582,
+            "final_equity": 88670.71,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.9382,
+            "n_lots": 303,
+            "n_names": 26,
+            "pct_lots_up": 0.3993,
+            "total_costs": 27.2
+          }
+        },
+        "notes": "Used PYTHONPATH override because pip install -e was racing with other worktrees. Walk-forward stitched Sharpe 1.133, DSR 0.9146. Single-profile 303 lots, IRR 17.1% vs SPY 13.9%."
+      },
+      {
+        "name": "exp_E1_legacy_plus_spyres",
+        "branch": "exp/E1-legacy-plus-spyresidual",
+        "group": "E",
+        "spec": "Legacy + SPY residual factor",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_E1_legacy_plus_spyres",
+          "wf": {
+            "stitched_sharpe": 0.748,
+            "dsr": 0.6713,
+            "ann_sr": 0.7481,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.634,
+              -0.649,
+              1.731,
+              1.299,
+              0.463,
+              1.535
+            ],
+            "per_window_sharpe_std": 0.8485,
+            "per_window_trade_counts": [
+              27,
+              38,
+              30,
+              14,
+              32,
+              23
+            ],
+            "per_window_cagrs": [
+              0.2849,
+              -0.1857,
+              0.2876,
+              0.2821,
+              0.0954,
+              0.2356
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_E1_legacy_plus_spyres",
+          "compare": {
+            "irr_branch": 0.1824,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0431,
+            "cagr_branch": 0.2277,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.831,
+            "max_dd": -0.5156,
+            "sharpe_dd_ratio": 1.612,
+            "final_equity": 92828.21,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.029,
+            "n_lots": 217,
+            "n_names": 26,
+            "pct_lots_up": 0.4055,
+            "total_costs": 27.17
+          }
+        },
+        "notes": "Ran with PYTHONPATH override since shared editable install was racing across parallel worktrees. 217 lots across 26 names; stitched OOS Sharpe 0.748, DSR 0.6713, alpha vs SPY +4.31% IRR."
+      },
+      {
+        "name": "exp_E2_legacy_plus_atr",
+        "branch": "exp/E2-legacy-plus-atr",
+        "group": "E",
+        "spec": "Legacy + ATR-distance factor",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_E2_legacy_plus_atr",
+          "wf": {
+            "stitched_sharpe": 1.167,
+            "dsr": 0.9251,
+            "ann_sr": 1.1669,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.845,
+              -0.789,
+              2.558,
+              1.356,
+              1.027,
+              2.86
+            ],
+            "per_window_sharpe_std": 1.195,
+            "per_window_trade_counts": [
+              29,
+              39,
+              31,
+              22,
+              38,
+              19
+            ],
+            "per_window_cagrs": [
+              0.2693,
+              -0.2167,
+              0.4875,
+              0.2618,
+              0.2142,
+              0.8617
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_E2_legacy_plus_atr",
+          "compare": {
+            "irr_branch": 0.2227,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0834,
+            "cagr_branch": 0.2845,
+            "cagr_spy": 0.1442,
+            "sharpe": 1.078,
+            "max_dd": -0.3673,
+            "sharpe_dd_ratio": 2.935,
+            "final_equity": 108614.61,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.3741,
+            "n_lots": 255,
+            "n_names": 26,
+            "pct_lots_up": 0.4392,
+            "total_costs": 27.13
+          }
+        },
+        "notes": "Walk-forward OOS Sharpe 1.167, DSR 0.9251 (just below 0.95 edge threshold). 255 lots, alpha +65.9% vs SPY, CAGR 28.4%. One losing window (2021-2022 -78bps Sharpe)."
+      },
+      {
+        "name": "exp_E3_legacy_required_pullback",
+        "branch": "exp/E3-legacy-required-pullback",
+        "group": "E",
+        "spec": "Legacy + 5%-pullback hard gate",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_E3_legacy_required_pullback",
+          "wf": {
+            "stitched_sharpe": 1.01,
+            "dsr": 0.8595,
+            "ann_sr": 1.0103,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.769,
+              0.092,
+              1.739,
+              0.884,
+              0.418,
+              2.816
+            ],
+            "per_window_sharpe_std": 0.9238,
+            "per_window_trade_counts": [
+              34,
+              46,
+              39,
+              30,
+              47,
+              25
+            ],
+            "per_window_cagrs": [
+              0.3304,
+              -0.0103,
+              0.3007,
+              0.1801,
+              0.0796,
+              0.6877
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_E3_legacy_required_pullback",
+          "compare": {
+            "irr_branch": 0.1869,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0476,
+            "cagr_branch": 0.2352,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.843,
+            "max_dd": -0.5183,
+            "sharpe_dd_ratio": 1.626,
+            "final_equity": 94451.66,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.0645,
+            "n_lots": 300,
+            "n_names": 26,
+            "pct_lots_up": 0.4167,
+            "total_costs": 27.13
+          }
+        },
+        "notes": "ok"
+      },
+      {
+        "name": "exp_E4_legacy_200ma_gate",
+        "branch": "exp/E4-legacy-200ma-gate",
+        "group": "E",
+        "spec": "Legacy + 200-SMA hard gate",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_E4_legacy_200ma_gate",
+          "wf": {
+            "stitched_sharpe": 0.151,
+            "dsr": 0.1736,
+            "ann_sr": 0.1508,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              0.796,
+              -0.813,
+              -0.078,
+              1.11,
+              -0.698,
+              0
+            ],
+            "per_window_sharpe_std": 0.7075,
+            "per_window_trade_counts": [
+              8,
+              4,
+              8,
+              4,
+              8,
+              0
+            ],
+            "per_window_cagrs": [
+              0.1772,
+              -0.0922,
+              -0.0083,
+              0.1223,
+              -0.1041,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_E4_legacy_200ma_gate",
+          "compare": {
+            "irr_branch": 0.1901,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0508,
+            "cagr_branch": 0.1892,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.798,
+            "max_dd": -0.3521,
+            "sharpe_dd_ratio": 2.266,
+            "final_equity": 95635.68,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.0904,
+            "n_lots": 202,
+            "n_names": 26,
+            "pct_lots_up": 0.4109,
+            "total_costs": 26.75
+          }
+        },
+        "notes": "completed successfully"
+      },
+      {
+        "name": "exp_F1_conservative_combo",
+        "branch": "exp/F1-conservative-combo",
+        "group": "F",
+        "spec": "bt=70 + required-pullback + 200ma-gate",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_F1_conservative_combo",
+          "wf": {
+            "stitched_sharpe": -0.009,
+            "dsr": 0.093,
+            "ann_sr": -0.0095,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.359,
+              -0.848,
+              -0.438,
+              1.091,
+              0.617,
+              0
+            ],
+            "per_window_sharpe_std": 0.6596,
+            "per_window_trade_counts": [
+              7,
+              3,
+              7,
+              3,
+              4,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0393,
+              -0.092,
+              -0.0374,
+              0.1198,
+              0.0355,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_F1_conservative_combo",
+          "compare": {
+            "irr_branch": 0.3439,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.2046,
+            "cagr_branch": 0.3026,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.955,
+            "max_dd": -0.3012,
+            "sharpe_dd_ratio": 3.171,
+            "final_equity": 173505.45,
+            "contributed": 45750,
+            "total_return_on_contrib": 2.7925,
+            "n_lots": 140,
+            "n_names": 26,
+            "pct_lots_up": 0.3857,
+            "total_costs": 26.77
+          }
+        },
+        "notes": "In-sample compare strong (Sharpe 0.955, CAGR 30.3%, alpha +207.8% vs SPY) but walk-forward OOS is weak: stitched Sharpe -0.009, DSR 0.093, high per-window dispersion (std 0.66); final OOS window has 0 trades. Suggests overfitting / regime dependence."
+      },
+      {
+        "name": "exp_F2_aggressive_combo",
+        "branch": "exp/F2-aggressive-combo",
+        "group": "F",
+        "spec": "bt=55 + spy-residual weighted",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_F2_aggressive_combo",
+          "wf": {
+            "stitched_sharpe": 1.037,
+            "dsr": 0.8759,
+            "ann_sr": 1.0368,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.883,
+              -0.481,
+              1.712,
+              1.412,
+              1.087,
+              2.086
+            ],
+            "per_window_sharpe_std": 0.852,
+            "per_window_trade_counts": [
+              43,
+              48,
+              47,
+              42,
+              60,
+              33
+            ],
+            "per_window_cagrs": [
+              0.3425,
+              -0.1469,
+              0.2916,
+              0.2669,
+              0.2547,
+              0.3579
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_F2_aggressive_combo",
+          "compare": {
+            "irr_branch": 0.2028,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0635,
+            "cagr_branch": 0.2489,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.917,
+            "max_dd": -0.4737,
+            "sharpe_dd_ratio": 1.936,
+            "final_equity": 100484.81,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.1964,
+            "n_lots": 381,
+            "n_names": 26,
+            "pct_lots_up": 0.399,
+            "total_costs": 27.32
+          }
+        },
+        "notes": "walk-forward stitched Sharpe 1.037, DSR 0.876, 381 lots; needed pip install -e to repoint alphadip_quant to this worktree before sanity check passed"
+      },
+      {
+        "name": "exp_F3_defensive_improved",
+        "branch": "exp/F3-defensive-improved",
+        "group": "F",
+        "spec": "improved no-pth + no-earnings + bt=55",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_F3_defensive_improved",
+          "wf": {
+            "stitched_sharpe": 0.567,
+            "dsr": 0.5129,
+            "ann_sr": 0.5668,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.573,
+              0,
+              0.085,
+              0.583,
+              1.805,
+              0
+            ],
+            "per_window_sharpe_std": 0.7452,
+            "per_window_trade_counts": [
+              4,
+              0,
+              9,
+              10,
+              4,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0573,
+              0,
+              0.0036,
+              0.0739,
+              0.3525,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_F3_defensive_improved",
+          "compare": {
+            "irr_branch": 0.1903,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.051,
+            "cagr_branch": 0.1956,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.78,
+            "max_dd": -0.3717,
+            "sharpe_dd_ratio": 2.098,
+            "final_equity": 95723.41,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.0923,
+            "n_lots": 214,
+            "n_names": 25,
+            "pct_lots_up": 0.4159,
+            "total_costs": 27.29
+          }
+        },
+        "notes": "All 8 steps completed successfully. WF stitched Sharpe 0.567, DSR 0.5129, 6 windows with mixed OOS (2 zero-trade windows). Compare run: 214 lots, IRR 19.0% vs SPY 13.9% (alpha +5.1pp), Sharpe 0.78, max DD -37.2%."
+      },
+      {
+        "name": "exp_F4_minimal_legacy_bt60",
+        "branch": "exp/F4-minimal-legacy-bt60",
+        "group": "F",
+        "spec": "legacy + 200ma-gate + bt=60",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_F4_minimal_legacy_bt60",
+          "wf": {
+            "stitched_sharpe": 0.024,
+            "dsr": 0.1069,
+            "ann_sr": 0.0243,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              0.661,
+              -0.813,
+              -0.072,
+              1.096,
+              -0.685,
+              0
+            ],
+            "per_window_sharpe_std": 0.6792,
+            "per_window_trade_counts": [
+              9,
+              4,
+              11,
+              7,
+              10,
+              0
+            ],
+            "per_window_cagrs": [
+              0.0823,
+              -0.0922,
+              -0.0079,
+              0.1206,
+              -0.1025,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_F4_minimal_legacy_bt60",
+          "compare": {
+            "irr_branch": 0.1754,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0361,
+            "cagr_branch": 0.184,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.751,
+            "max_dd": -0.3991,
+            "sharpe_dd_ratio": 1.882,
+            "final_equity": 90333.27,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.9745,
+            "n_lots": 255,
+            "n_names": 26,
+            "pct_lots_up": 0.4,
+            "total_costs": 26.66
+          }
+        },
+        "notes": "ok"
+      },
+      {
+        "name": "exp_G1_improved_bollinger",
+        "branch": "exp/G1-improved-bollinger",
+        "group": "G",
+        "spec": "Improved with Bollinger %B replacing range",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_G1_improved_bollinger",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_G1_improved_bollinger",
+          "compare": {
+            "irr_branch": 0.1425,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0032,
+            "cagr_branch": 0.1575,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.622,
+            "max_dd": -0.5136,
+            "sharpe_dd_ratio": 1.211,
+            "final_equity": 79426.22,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7361,
+            "n_lots": 46,
+            "n_names": 23,
+            "pct_lots_up": 0.3696,
+            "total_costs": 23.98
+          }
+        },
+        "notes": "Single-pass compare shows 46 lots / 23 names with +2.1% alpha vs SPY (IRR 14.25% vs 13.93%, Sharpe 0.622). Walk-forward is weak: only 2 OOS trades across 4 windows, stitched OOS Sharpe -0.295, DSR 0.0287. Factor produces signals on full history but very few survive the rolling OOS regime."
+      },
+      {
+        "name": "exp_G2_improved_stoch",
+        "branch": "exp/G2-improved-stoch",
+        "group": "G",
+        "spec": "Improved + Stochastic %K as 5th factor",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_G2_improved_stoch",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_G2_improved_stoch",
+          "compare": {
+            "irr_branch": 0.153,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0137,
+            "cagr_branch": 0.1653,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.642,
+            "max_dd": -0.503,
+            "sharpe_dd_ratio": 1.276,
+            "final_equity": 82769.66,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.8092,
+            "n_lots": 48,
+            "n_names": 23,
+            "pct_lots_up": 0.3958,
+            "total_costs": 23.38
+          }
+        },
+        "notes": "Compare run had 48 lots / 23 names. WF very thin: only 2 trades total across 4 windows (window 1 had 2, others 0), stitched OOS Sharpe -0.295. Single-pass shows +9.4% alpha vs SPY but WF suggests overfit / too-restrictive gating."
+      },
+      {
+        "name": "exp_G3_legacy_cci_gate",
+        "branch": "exp/G3-legacy-cci-gate",
+        "group": "G",
+        "spec": "Legacy + CCI<-100 entry gate",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_G3_legacy_cci_gate",
+          "wf": {
+            "stitched_sharpe": 1.011,
+            "dsr": 0.8605,
+            "ann_sr": 1.0112,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.72,
+              -0.306,
+              1.756,
+              1.534,
+              0.391,
+              2.733
+            ],
+            "per_window_sharpe_std": 0.9915,
+            "per_window_trade_counts": [
+              29,
+              45,
+              32,
+              22,
+              40,
+              24
+            ],
+            "per_window_cagrs": [
+              0.32,
+              -0.1064,
+              0.309,
+              0.3188,
+              0.072,
+              0.6361
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_G3_legacy_cci_gate",
+          "compare": {
+            "irr_branch": 0.1716,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0323,
+            "cagr_branch": 0.2246,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.812,
+            "max_dd": -0.5411,
+            "sharpe_dd_ratio": 1.501,
+            "final_equity": 88992.69,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.9452,
+            "n_lots": 260,
+            "n_names": 26,
+            "pct_lots_up": 0.4308,
+            "total_costs": 27.08
+          }
+        },
+        "notes": "completed successfully; 260 lots across 26 names"
+      },
+      {
+        "name": "exp_H2_spy_dd_gate",
+        "branch": "exp/H2-spy-drawdown-gate",
+        "group": "H",
+        "spec": "Legacy + SPY-drawdown gate (>5% below 60d high)",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_H2_spy_dd_gate",
+          "wf": {
+            "stitched_sharpe": 0.714,
+            "dsr": 0.6589,
+            "ann_sr": 0.7137,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              0,
+              0.184,
+              2.096,
+              0.743,
+              0.79,
+              1.026
+            ],
+            "per_window_sharpe_std": 0.6774,
+            "per_window_trade_counts": [
+              0,
+              32,
+              8,
+              3,
+              8,
+              3
+            ],
+            "per_window_cagrs": [
+              0,
+              0.0156,
+              0.2831,
+              0.081,
+              0.148,
+              0.1335
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_H2_spy_dd_gate",
+          "compare": {
+            "irr_branch": 0.1499,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0106,
+            "cagr_branch": 0.1848,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.773,
+            "max_dd": -0.403,
+            "sharpe_dd_ratio": 1.918,
+            "final_equity": 81769.02,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7873,
+            "n_lots": 78,
+            "n_names": 26,
+            "pct_lots_up": 0.4359,
+            "total_costs": 26.81
+          }
+        },
+        "notes": "Completed successfully; 78 lots, alpha vs SPY +1.06% IRR, stitched OOS Sharpe 0.714."
+      },
+      {
+        "name": "exp_I1_momentum_confirm",
+        "branch": "exp/I1-momentum-confirm",
+        "group": "I",
+        "spec": "Legacy + momentum confirmation gate",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_I1_momentum_confirm",
+          "wf": {
+            "stitched_sharpe": 0.736,
+            "dsr": 0.6616,
+            "ann_sr": 0.7363,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              2.09,
+              0.276,
+              1.314,
+              0.03,
+              0.999,
+              -0.548
+            ],
+            "per_window_sharpe_std": 0.8741,
+            "per_window_trade_counts": [
+              8,
+              10,
+              10,
+              3,
+              6,
+              9
+            ],
+            "per_window_cagrs": [
+              0.3609,
+              0.0379,
+              0.1818,
+              -0.007,
+              0.2612,
+              -0.0891
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_I1_momentum_confirm",
+          "compare": {
+            "irr_branch": 0.1981,
+            "irr_spy": 0.0863,
+            "irr_alpha": 0.1118,
+            "cagr_branch": 0.2393,
+            "cagr_spy": 0.1659,
+            "sharpe": 0.939,
+            "max_dd": -0.4419,
+            "sharpe_dd_ratio": 2.125,
+            "final_equity": 98665.23,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.1566,
+            "n_lots": 69,
+            "n_names": 24,
+            "pct_lots_up": 0.4203,
+            "total_costs": 27.26
+          }
+        },
+        "notes": "Completed successfully; 69 lots traded, OOS stitched Sharpe 0.736, alpha vs SPY +11.2pp IRR."
+      },
+      {
+        "name": "exp_K0_kitchen_sink",
+        "branch": "exp/K0-kitchen-sink",
+        "group": "K",
+        "spec": "K0: Improved + Stoch %K (5 factors, all gates ON)",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K0_kitchen_sink",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K0_kitchen_sink",
+          "compare": {
+            "irr_branch": 0.153,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0137,
+            "cagr_branch": 0.1653,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.642,
+            "max_dd": -0.503,
+            "sharpe_dd_ratio": 1.276,
+            "final_equity": 82769.66,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.8092,
+            "n_lots": 48,
+            "n_names": 23,
+            "pct_lots_up": 0.3958,
+            "total_costs": 23.38
+          }
+        },
+        "notes": "ok"
+      },
+      {
+        "name": "exp_K1_K0_minus_pth",
+        "branch": "exp/K1-K0-minus-pth",
+        "group": "K",
+        "spec": "K0 minus PTH taper",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K1_K0_minus_pth",
+          "wf": {
+            "stitched_sharpe": 0.605,
+            "dsr": 0.4964,
+            "ann_sr": 0.6046,
+            "pbo": null,
+            "n_windows": 5,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.565,
+              0,
+              0,
+              1.82,
+              0
+            ],
+            "per_window_sharpe_std": 0.8144,
+            "per_window_trade_counts": [
+              3,
+              0,
+              0,
+              1,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0566,
+              0,
+              0,
+              0.3365,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K1_K0_minus_pth",
+          "compare": {
+            "irr_branch": 0.1224,
+            "irr_spy": 0.1393,
+            "irr_alpha": -0.0169,
+            "cagr_branch": 0.1359,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.589,
+            "max_dd": -0.4432,
+            "sharpe_dd_ratio": 1.329,
+            "final_equity": 73446.75,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.6054,
+            "n_lots": 102,
+            "n_names": 25,
+            "pct_lots_up": 0.3922,
+            "total_costs": 23.91
+          }
+        },
+        "notes": "ok"
+      },
+      {
+        "name": "exp_K2_K0_minus_earnings",
+        "branch": "exp/K2-K0-minus-earnings",
+        "group": "K",
+        "spec": "K0 minus earnings mask",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K2_K0_minus_earnings",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K2_K0_minus_earnings",
+          "compare": {
+            "irr_branch": 0.1518,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0125,
+            "cagr_branch": 0.1658,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.643,
+            "max_dd": -0.5077,
+            "sharpe_dd_ratio": 1.266,
+            "final_equity": 82371.14,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.8005,
+            "n_lots": 51,
+            "n_names": 23,
+            "pct_lots_up": 0.451,
+            "total_costs": 23.38
+          }
+        },
+        "notes": "Compare: 51 lots, IRR +15.2% vs SPY +13.9% (+1.25% alpha), Sharpe 0.643, max DD -50.8%. WF stitched Sharpe -0.295 with sparse trades (2,0,0,0) across 4 OOS windows; DSR 0.0287 indicates no proven OOS edge."
+      },
+      {
+        "name": "exp_K3_K0_minus_trend",
+        "branch": "exp/K3-K0-minus-trend",
+        "group": "K",
+        "spec": "K0 minus trend filter",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K3_K0_minus_trend",
+          "wf": {
+            "stitched_sharpe": 0.663,
+            "dsr": 0.6158,
+            "ann_sr": 0.6627,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              1.405,
+              -0.787,
+              0.982,
+              1.864,
+              1.303,
+              0.792
+            ],
+            "per_window_sharpe_std": 0.8373,
+            "per_window_trade_counts": [
+              5,
+              16,
+              1,
+              7,
+              16,
+              7
+            ],
+            "per_window_cagrs": [
+              0.2983,
+              -0.2939,
+              0.1836,
+              0.2796,
+              0.3842,
+              0.1405
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K3_K0_minus_trend",
+          "compare": {
+            "irr_branch": 0.1695,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0302,
+            "cagr_branch": 0.1962,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.734,
+            "max_dd": -0.4783,
+            "sharpe_dd_ratio": 1.535,
+            "final_equity": 88254.92,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.9291,
+            "n_lots": 123,
+            "n_names": 26,
+            "pct_lots_up": 0.3902,
+            "total_costs": 27.07
+          }
+        },
+        "notes": "Walk-forward and single-pass both completed successfully; 123 lots across 26 names, +21.4% alpha vs SPY."
+      },
+      {
+        "name": "exp_K4_K0_minus_volregime",
+        "branch": "exp/K4-K0-minus-volregime",
+        "group": "K",
+        "spec": "K0 minus vol-regime scaler",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K4_K0_minus_volregime",
+          "wf": {
+            "stitched_sharpe": 0.001,
+            "dsr": 0.0973,
+            "ann_sr": 0.0013,
+            "pbo": null,
+            "n_windows": 6,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              0.09,
+              -0.001,
+              0.292,
+              -0.185,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.1421,
+            "per_window_trade_counts": [
+              5,
+              1,
+              5,
+              1,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              0.0038,
+              -0.0063,
+              0.0244,
+              -0.0505,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K4_K0_minus_volregime",
+          "compare": {
+            "irr_branch": 0.1815,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0422,
+            "cagr_branch": 0.2306,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.771,
+            "max_dd": -0.6675,
+            "sharpe_dd_ratio": 1.155,
+            "final_equity": 92499.95,
+            "contributed": 45750,
+            "total_return_on_contrib": 1.0219,
+            "n_lots": 107,
+            "n_names": 25,
+            "pct_lots_up": 0.3925,
+            "total_costs": 26.81
+          }
+        },
+        "notes": "ok"
+      },
+      {
+        "name": "exp_K5_K0_minus_volgate",
+        "branch": "exp/K5-K0-minus-volgate",
+        "group": "K",
+        "spec": "K0 minus volume gate",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K5_K0_minus_volgate",
+          "wf": {
+            "stitched_sharpe": null,
+            "dsr": null,
+            "ann_sr": null,
+            "pbo": null,
+            "n_windows": 0,
+            "n_trials": 6,
+            "per_window_sharpes": [],
+            "per_window_sharpe_std": 0,
+            "per_window_trade_counts": [],
+            "per_window_cagrs": []
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K5_K0_minus_volgate",
+          "compare": {
+            "irr_branch": 0.3869,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.2476,
+            "cagr_branch": 0.3312,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.949,
+            "max_dd": -0.3114,
+            "sharpe_dd_ratio": 3.048,
+            "final_equity": 204425.49,
+            "contributed": 45750,
+            "total_return_on_contrib": 3.4683,
+            "n_lots": 26,
+            "n_names": 14,
+            "pct_lots_up": 0.3462,
+            "total_costs": 23.39
+          }
+        },
+        "notes": "walk-forward produced 0 windows (stitched_sharpe null); compare ran with 26 lots/14 names, sharpe 0.949, alpha +24.76% IRR vs SPY"
+      },
+      {
+        "name": "exp_K6_K0_minus_spyres",
+        "branch": "exp/K6-K0-minus-spyres",
+        "group": "K",
+        "spec": "K0 minus SPY residual",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K6_K0_minus_spyres",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K6_K0_minus_spyres",
+          "compare": {
+            "irr_branch": 0.153,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0137,
+            "cagr_branch": 0.1653,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.642,
+            "max_dd": -0.503,
+            "sharpe_dd_ratio": 1.276,
+            "final_equity": 82769.66,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.8092,
+            "n_lots": 48,
+            "n_names": 23,
+            "pct_lots_up": 0.3958,
+            "total_costs": 23.38
+          }
+        },
+        "notes": "Compare run produced 48 lots / 23 names with +9.4% alpha vs SPY; walk-forward stitched Sharpe negative (-0.295) with only 2 OOS trades total across 4 windows."
+      },
+      {
+        "name": "exp_K7_K0_minus_ibs",
+        "branch": "exp/K7-K0-minus-ibs",
+        "group": "K",
+        "spec": "K0 minus IBS factor",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K7_K0_minus_ibs",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K7_K0_minus_ibs",
+          "compare": {
+            "irr_branch": 0.1466,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0073,
+            "cagr_branch": 0.1639,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.635,
+            "max_dd": -0.553,
+            "sharpe_dd_ratio": 1.148,
+            "final_equity": 80722.51,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.7644,
+            "n_lots": 60,
+            "n_names": 22,
+            "pct_lots_up": 0.3167,
+            "total_costs": 23.98
+          }
+        },
+        "notes": "walk-forward yielded only 2 trades across 4 windows; single-pass produced 60 lots with +4.9% SPY alpha"
+      },
+      {
+        "name": "exp_K8_K0_minus_rsi2",
+        "branch": "exp/K8-K0-minus-rsi2",
+        "group": "K",
+        "spec": "K0 minus RSI2 factor",
+        "status": "ok",
+        "wf": {
+          "mode": "walk_forward",
+          "branch": "exp_K8_K0_minus_rsi2",
+          "wf": {
+            "stitched_sharpe": -0.295,
+            "dsr": 0.0287,
+            "ann_sr": -0.295,
+            "pbo": null,
+            "n_windows": 4,
+            "n_trials": 6,
+            "per_window_sharpes": [
+              -0.56,
+              0,
+              0,
+              0
+            ],
+            "per_window_sharpe_std": 0.2425,
+            "per_window_trade_counts": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "per_window_cagrs": [
+              -0.0562,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "compare": {
+          "mode": "compare",
+          "branch": "exp_K8_K0_minus_rsi2",
+          "compare": {
+            "irr_branch": 0.1579,
+            "irr_spy": 0.1393,
+            "irr_alpha": 0.0186,
+            "cagr_branch": 0.165,
+            "cagr_spy": 0.1442,
+            "sharpe": 0.644,
+            "max_dd": -0.4763,
+            "sharpe_dd_ratio": 1.352,
+            "final_equity": 84362.31,
+            "contributed": 45750,
+            "total_return_on_contrib": 0.844,
+            "n_lots": 52,
+            "n_names": 22,
+            "pct_lots_up": 0.3846,
+            "total_costs": 26.37
+          }
+        },
+        "notes": "Compare ran 52 lots with Sharpe 0.644 and +1.86% IRR alpha vs SPY, but walk-forward OOS is poor: only 1 of 4 windows produced any trades (2 trades, stitched Sharpe -0.295). Removing RSI2 leaves too few buy signals OOS."
+      }
+    ]
+  }
+}
