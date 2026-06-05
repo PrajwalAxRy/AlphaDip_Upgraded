@@ -219,3 +219,51 @@ def earnings_drop_mask(close: pd.Series, earnings_dates: list[pd.Timestamp] | No
         if had_earnings and pd.notna(ret_w.iloc[i]) and ret_w.iloc[i] <= drop_thresh:
             mask.iloc[i] = True
     return mask
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Additional oversold factors (experiment-base extensions)
+# ════════════════════════════════════════════════════════════════════════
+
+
+def bollinger_pctb(close: pd.Series, period: int = 20, num_std: float = 2.0) -> pd.Series:
+    """Bollinger %B: (close - lower_band) / (upper_band - lower_band).
+
+    %B = 0 means at the lower band (max oversold), 1 means at the upper band, 0.5
+    is the middle. Returned NEGATED so the convention matches other oversold factors
+    where HIGHER = more oversold (bullish for mean reversion). NaN-fill to 0.0
+    (treated as neutral by composition logic).
+    """
+    ma = close.rolling(period, min_periods=period // 2).mean()
+    sd = close.rolling(period, min_periods=period // 2).std(ddof=0)
+    upper = ma + num_std * sd
+    lower = ma - num_std * sd
+    width = (upper - lower).replace(0.0, np.nan)
+    pctb = (close - lower) / width
+    return (-pctb).fillna(0.0)
+
+
+def stochastic_k(high: pd.Series, low: pd.Series, close: pd.Series,
+                 period: int = 14, smooth: int = 3) -> pd.Series:
+    """Stochastic %K (smoothed). Returns 0–100 range where LOW = oversold.
+
+    Returned NEGATED so higher = more oversold, matching the other oversold factors
+    used in the improved composition.
+    """
+    ll = low.rolling(period, min_periods=period // 2).min()
+    hh = high.rolling(period, min_periods=period // 2).max()
+    rng = (hh - ll).replace(0.0, np.nan)
+    k_raw = 100.0 * (close - ll) / rng
+    k = k_raw.rolling(smooth, min_periods=1).mean()
+    return (-k).fillna(0.0)
+
+
+def cci(high: pd.Series, low: pd.Series, close: pd.Series, period: int = 20) -> pd.Series:
+    """Commodity Channel Index. Negative values = oversold; CCI < -100 is the
+    classic "deeply oversold" zone. Used by Group G3 as a hard entry gate."""
+    tp = (high + low + close) / 3.0
+    ma = tp.rolling(period, min_periods=period // 2).mean()
+    md = tp.rolling(period, min_periods=period // 2).apply(
+        lambda x: float(np.mean(np.abs(x - x.mean()))), raw=False
+    )
+    return ((tp - ma) / (0.015 * md.replace(0.0, np.nan))).fillna(0.0)
