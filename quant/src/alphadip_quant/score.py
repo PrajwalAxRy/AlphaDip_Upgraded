@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_F1_conservative_combo(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.buy_threshold = 70.0; c.legacy_ext_use_required_pullback = True; c.legacy_ext_use_200ma_gate = True; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
