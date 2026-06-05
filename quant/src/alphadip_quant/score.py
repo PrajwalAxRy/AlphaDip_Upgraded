@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_F3_defensive_improved(cls) -> "ScoreConfig":
+        c = cls(profile="improved"); c.use_pth_turnover = False; c.use_earnings_mask = False; c.buy_threshold = 55.0; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
