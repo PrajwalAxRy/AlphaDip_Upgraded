@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_G3_legacy_cci_gate(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.legacy_ext_use_cci_gate = True; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
