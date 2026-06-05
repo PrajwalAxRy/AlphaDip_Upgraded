@@ -1,0 +1,55 @@
+.alpha-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.alpha-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.alpha-toggle {
+  display: flex;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  border: 1px solid var(--border-glass);
+}
+
+.toggle-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.toggle-btn:hover {
+  color: var(--text-secondary);
+}
+.toggle-btn.active {
+  background: rgba(76, 217, 240, 0.1);
+  color: var(--accent-cyan);
+}
+
+.alpha-chart-wrap {
+  margin-top: var(--space-md);
+  position: relative;
+}
+
+.threshold-line-label {
+  font-size: 0.74rem;
+  color: var(--accent-cyan);
+  text-align: right;
+  margin-top: 6px;
+  opacity: 0.88;
+}

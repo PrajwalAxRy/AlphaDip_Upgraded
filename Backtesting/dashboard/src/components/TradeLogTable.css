@@ -1,0 +1,116 @@
+.trade-log-panel {
+  padding: var(--space-lg);
+}
+
+.trade-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.trade-filter {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.trade-filter::placeholder {
+  color: var(--text-muted);
+}
+.trade-filter:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px var(--glow-cyan);
+}
+
+.trade-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+}
+
+.trade-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.trade-table th {
+  text-align: left;
+  padding: 11px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-glass);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.trade-table th:hover {
+  color: var(--text-secondary);
+}
+.trade-table th.sorted {
+  color: var(--accent-cyan);
+}
+.sort-arrow {
+  font-size: 0.65rem;
+}
+
+.trade-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+.trade-table td.reason-cell {
+  white-space: normal;
+  min-width: 320px;
+  color: var(--text-secondary);
+}
+.trade-table tbody tr {
+  transition: background 0.15s;
+}
+.trade-table tbody tr:hover {
+  background: rgba(80, 213, 255, 0.09);
+}
+.row-skip {
+  opacity: 0.35;
+}
+
+.ticker-cell {
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+.regime-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.regime-bull {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--accent-emerald);
+}
+.regime-bear {
+  background: rgba(239, 91, 107, 0.12);
+  color: var(--accent-red);
+}
+
+.trade-log-footer {
+  margin-top: var(--space-sm);
+  font-size: 0.82rem;
+  text-align: right;
+}

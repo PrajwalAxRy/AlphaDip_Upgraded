@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphadip-quant"
+version = "0.1.0"
+description = "Shared mean-reversion factor & scoring engine for AlphaDip (single source of truth for dashboard + backtest)."
+requires-python = ">=3.11"
+# Intentionally numpy + pandas only: must install into both Python 3.12 (backend) and
+# Python 3.14 (root) venvs, across pandas 2.x and 3.x. scipy/statsmodels are NOT required —
+# z-scoring, OLS orthogonalization, DSR and PBO are implemented with numpy + stdlib math.
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

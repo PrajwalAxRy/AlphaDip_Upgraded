@@ -1,0 +1,78 @@
+.heatmap-wrap {
+  overflow-x: auto;
+  margin-top: var(--space-sm);
+}
+
+.heatmap-table {
+  border-collapse: separate;
+  border-spacing: 3px;
+  width: 100%;
+}
+
+.hm-corner {
+  width: 50px;
+}
+
+.hm-month {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 6px 2px;
+  letter-spacing: 0.5px;
+}
+
+.hm-year {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding-right: 8px;
+  text-align: right;
+}
+
+.hm-cell {
+  text-align: center;
+  padding: 9px 4px;
+  border-radius: 6px;
+  min-width: 42px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  cursor: default;
+}
+.hm-cell:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(76, 217, 240, 0.1);
+  z-index: 1;
+  position: relative;
+}
+
+.hm-val {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hm-empty {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.hm-legend-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.hm-legend-bar {
+  width: 140px;
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255, 109, 120, 0.68), rgba(255,255,255,0.12) 50%, rgba(53, 211, 155, 0.68));
+}

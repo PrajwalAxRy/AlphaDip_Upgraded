@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exhibit C — Alpha Score Technical Reference Document</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface-2: #1a2235;
+    --surface-3: #1e293b;
+    --border: #2a3650;
+    --border-accent: #3b82f6;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.15);
+    --green: #10b981;
+    --green-dim: rgba(16, 185, 129, 0.15);
+    --red: #ef4444;
+    --red-dim: rgba(239, 68, 68, 0.12);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.12);
+    --purple: #8b5cf6;
+    --purple-dim: rgba(139, 92, 246, 0.12);
+    --cyan: #06b6d4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 40px;
+    margin-bottom: 48px;
+  }
+
+  .doc-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-glow);
+    padding: 5px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    margin-bottom: 20px;
+  }
+
+  .doc-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #f8fafc;
+    margin-bottom: 12px;
+  }
+
+  .doc-subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 640px;
+  }
+
+  .doc-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .doc-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* TOC */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+
+  .toc-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(42, 54, 80, 0.5);
+  }
+
+  .toc li:last-child { border-bottom: none; }
+
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-right: 12px;
+  }
+
+  .toc a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .toc a:hover { color: var(--text); }
+
+  /* Section Headings */
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-top: 32px;
+    margin-bottom: 12px;
+  }
+
+  h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 24px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+
+  p { margin-bottom: 14px; }
+
+  /* Code blocks */
+  pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    margin: 16px 0 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #c9d5e4;
+  }
+
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    background: var(--surface-2);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--cyan);
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+
+  /* Callout boxes */
+  .callout {
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  .callout-gate {
+    background: var(--red-dim);
+    border-left: 3px solid var(--red);
+  }
+
+  .callout-important {
+    background: var(--amber-dim);
+    border-left: 3px solid var(--amber);
+  }
+
+  .callout-info {
+    background: var(--accent-glow);
+    border-left: 3px solid var(--accent);
+  }
+
+  .callout-success {
+    background: var(--green-dim);
+    border-left: 3px solid var(--green);
+  }
+
+  .callout-label {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+
+  .callout-gate .callout-label { color: var(--red); }
+  .callout-important .callout-label { color: var(--amber); }
+  .callout-info .callout-label { color: var(--accent); }
+  .callout-success .callout-label { color: var(--green); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(42, 54, 80, 0.5);
+    vertical-align: top;
+  }
+
+  tr:hover td { background: rgba(59, 130, 246, 0.04); }
+
+  /* Formula display */
+  .formula-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  .formula {
+    font-family: 'Source Serif 4', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #f8fafc;
+    letter-spacing: 0.5px;
+  }
+
+  .formula-note {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+  }
+
+  /* Weight badge */
+  .weight-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-left: 10px;
+  }
+
+  .w-35 { background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(59,130,246,0.3); }
+  .w-40 { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+  .w-25 { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(139,92,246,0.3); }
+
+  /* Flow diagram */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .flow-step.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  .flow-arrow { color: var(--text-dim); font-size: 18px; }
+
+  /* Divider */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  .component-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+
+  .component-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .var-def {
+    display: flex;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(42, 54, 80, 0.4);
+    font-size: 14px;
+  }
+
+  .var-def:last-child { border-bottom: none; }
+
+  .var-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--cyan);
+    min-width: 160px;
+    flex-shrink: 0;
+  }
+
+  .var-desc { color: var(--text-muted); }
+
+  .appendix-ref {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 680px) {
+    .container { padding: 24px 16px 60px; }
+    .doc-title { font-size: 28px; }
+    .doc-meta { flex-direction: column; gap: 8px; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); }
+    .var-def { flex-direction: column; gap: 4px; }
+    .var-name { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="doc-header">
+    <div class="doc-badge">Technical Reference Document v1.0</div>
+    <h1 class="doc-title">Exhibit C — Alpha Score Framework</h1>
+    <p class="doc-subtitle">A quantitative scoring system for identifying optimal monthly entry points across a pre-vetted universe of 12 high-conviction equities.</p>
+    <div class="doc-meta">
+      <span>Status: Final Draft</span>
+      <span>Language: Python 3.10+</span>
+      <span>Data: Daily OHLCV + SPY benchmark</span>
+    </div>
+  </header>
+
+  <!-- TOC -->
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#s1">System Overview &amp; Architecture</a></li>
+      <li><a href="#s2">Input Specification</a></li>
+      <li><a href="#s3">Step 0 — Market Regime Filter (Global Gate)</a></li>
+      <li><a href="#s4">Step 1 — Stock-Level Gate (Hard Filter)</a></li>
+      <li><a href="#s5">Step 2 — Dimension 1: Opportunity Score (S_opp)</a></li>
+      <li><a href="#s6">Step 2 — Dimension 2: Setup Quality (S_setup)</a></li>
+      <li><a href="#s7">Step 2 — Dimension 3: Confirmation (S_conf)</a></li>
+      <li><a href="#s8">Step 3 — Trend Strength Multiplier</a></li>
+      <li><a href="#s9">Step 4 — Final Score Assembly</a></li>
+      <li><a href="#s10">Step 5 — Decision Logic &amp; Output</a></li>
+      <li><a href="#s11">Optional Adjustments</a></li>
+      <li><a href="#s12">Variable Reference &amp; Glossary</a></li>
+      <li><a href="#s13">Edge Cases &amp; Error Handling</a></li>
+      <li><a href="#s14">Backtest Specification</a></li>
+    </ol>
+  </nav>
+
+  <!-- SECTION 1 -->
+  <section class="section" id="s1">
+    <div class="section-number">01</div>
+    <h2>System Overview &amp; Architecture</h2>
+    <p class="section-desc">The Alpha Score framework is a monthly stock-selection pipeline. It takes 12 pre-vetted tickers, filters them through two gates, scores survivors across three weighted dimensions, applies a trend multiplier, and outputs a ranked list.</p>
+
+    <h3>Pipeline Flow</h3>
+    <div class="flow">
+      <div class="flow-step">12 Tickers</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step active">SPY Gate</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step active">MA200 Slope Gate</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Score 3 Dimensions</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">× Trend Multiplier</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Rank &amp; Filter</div>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-label">Design Principle</div>
+      All scores are continuous (0 → 1). Stock-specific percentile normalization is used wherever possible so that the system adapts to each stock's own volatility profile. No fixed thresholds are applied to metrics that behave differently across tickers (e.g., RSI floors, drawdown ceilings).
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section" id="s2">
+    <div class="section-number">02</div>
+    <h2>Input Specification</h2>
+
+    <h3>Required Data Per Ticker</h3>
+    <table>
+      <thead>
+        <tr><th>Field</th><th>Type</th><th>Lookback Required</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>date</code></td><td>datetime</td><td>—</td><td>Trading date</td></tr>
+        <tr><td><code>open</code></td><td>float</td><td>504 days</td><td>Daily open price</td></tr>
+        <tr><td><code>high</code></td><td>float</td><td>504 days</td><td>Daily high price</td></tr>
+        <tr><td><code>low</code></td><td>float</td><td>504 days</td><td>Daily low price</td></tr>
+        <tr><td><code>close</code></td><td>float</td><td>504 days</td><td>Daily close (adjusted for splits)</td></tr>
+        <tr><td><code>volume</code></td><td>int</td><td>504 days</td><td>Daily volume</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-important">
+      <div class="callout-label">Why 504 Days</div>
+      504 trading days ≈ 2 calendar years. This is the maximum lookback required for any component (percentile-rank calculations against 2-year distributions). All data must be split-adjusted. Use adjusted close prices, not raw close.
+    </div>
+
+    <h3>Benchmark Data</h3>
+    <p>Identical OHLCV structure for <code>SPY</code> (S&amp;P 500 ETF). Used for the Market Regime Gate and the Relative Strength calculation.</p>
+
+    <h3>Stock Universe</h3>
+    <p>The system accepts a Python list of exactly 12 ticker symbols. These are pre-vetted high-conviction names that the user believes will recover from dips over a 6–12 month horizon. The system does not validate this assumption — it only determines <em>which</em> stock offers the best entry point <em>this month</em>.</p>
+    <pre><code>UNIVERSE = ["META", "TSLA", "GOOGL", "AMZN", "MSFT", "AAPL",
+            "NVDA", "NFLX", "AMD", "CRM", "AVGO", "ADBE"]</code></pre>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section" id="s3">
+    <div class="section-number">03</div>
+    <h2>Step 0 — Market Regime Filter (Global Gate)</h2>
+
+    <div class="callout callout-gate">
+      <div class="callout-label">Hard Gate — Applies Before Any Scoring</div>
+      This gate determines whether the strategy should deploy capital at all this month. If SPY is in a bear regime, no stock is scored.
+    </div>
+
+    <h3>Logic</h3>
+    <pre><code># Compute SPY's 200-day simple moving average
+SPY_MA200 = SPY_close.rolling(200).mean()
+
+# Gate decision
+if SPY_close_today < SPY_MA200_today:
+    regime = "BEAR"
+    # Option A (conservative): Do not invest. Return empty rankings.
+    # Option B (moderate):     Score all stocks, then multiply
+    #                          every final Alpha Score by 0.35
+else:
+    regime = "BULL"
+    # Proceed to Step 1</code></pre>
+
+    <h3>Implementation Notes</h3>
+    <p>The function should accept a parameter <code>bear_mode</code> with values <code>"skip"</code> (Option A) or <code>"discount"</code> (Option B). Default: <code>"skip"</code>. When using <code>"discount"</code>, the multiplier of 0.35 is applied <em>after</em> Step 4 (after the Trend Multiplier), not before scoring.</p>
+
+    <h3>Output</h3>
+    <table>
+      <thead><tr><th>Regime</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><code>BULL</code></td><td>Proceed to Step 1 with all 12 stocks</td></tr>
+        <tr><td><code>BEAR</code> + skip</td><td>Return empty list, print warning</td></tr>
+        <tr><td><code>BEAR</code> + discount</td><td>Proceed, apply 0.35× at the end</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="section" id="s4">
+    <div class="section-number">04</div>
+    <h2>Step 1 — Stock-Level Gate (Hard Filter)</h2>
+
+    <div class="callout callout-gate">
+      <div class="callout-label">Per-Stock Gate — Pass / Fail</div>
+      Each stock must prove its long-term trend has not structurally broken. This replaces additive trend scoring (which contradicts dip-buying logic) with a binary eligibility check.
+    </div>
+
+    <h3>Logic</h3>
+    <pre><code># Compute 200-day SMA
+MA200 = close.rolling(200).mean()
+
+# Compute slope of MA200 over the last 20 trading days
+# Using simple linear regression slope
+MA200_slope_20d = linregress(range(20), MA200.iloc[-20:]).slope
+
+# Gate
+if MA200_slope_20d >= 0:
+    eligible = True    # Proceed to scoring
+else:
+    eligible = False   # Alpha Score = 0, excluded from rankings</code></pre>
+
+    <h3>Implementation Detail</h3>
+    <p>Use <code>scipy.stats.linregress</code> to compute the slope. The slope value itself is not used beyond the sign check. A slope of exactly 0.0 passes the gate (flat MA200 is acceptable — it means the long-term trend hasn't turned down yet).</p>
+
+    <div class="callout callout-info">
+      <div class="callout-label">Why Not Also Require price &gt; 0.9 × MA200?</div>
+      This stricter version was considered but rejected. For a dip-buying strategy, the most attractive entries often occur when price is 10–20% below a <em>rising</em> MA200. Requiring price to stay within 10% of MA200 would filter out exactly the opportunities we want. The MA200 slope check alone is sufficient to avoid structural breakdowns.
+    </div>
+
+    <h3>Output</h3>
+    <p>A filtered list of eligible tickers (typically 8–12 of the original 12). Only these proceed to Step 2.</p>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="section" id="s5">
+    <div class="section-number">05</div>
+    <h2>Step 2 — Dimension 1: Opportunity Score (S<sub>opp</sub>)</h2>
+    <span class="weight-badge w-35">Weight: 0.35</span>
+
+    <p class="section-desc" style="margin-top:16px;">Measures how attractive the current dip is, relative to this specific stock's own historical behavior. Two components, no redundancy.</p>
+
+    <div class="formula-box">
+      <div class="formula">S<sub>opp</sub> = 0.6 × DD<sub>pct</sub> + 0.4 × MA<sub>dist</sub></div>
+      <div class="formula-note">Range: 0.0 (no dip) → 1.0 (historically extreme dip)</div>
+    </div>
+
+    <!-- Component A -->
+    <div class="component-block">
+      <div class="component-label">Component A — Drawdown Percentile (DD_pct) — Weight: 0.6</div>
+      <p><strong>What it measures:</strong> How deep is the current drawdown from the 52-week high, compared to this stock's own drawdown history over 2 years?</p>
+
+      <h4>Calculation</h4>
+      <pre><code># Step A1: Compute raw drawdown
+high_52w = close.rolling(252).max()
+DD_raw = 1 - (close_today / high_52w_today)
+
+# Step A2: Build 2-year drawdown distribution
+# For each day in the last 504 trading days, compute that day's
+# drawdown from its own trailing 252-day high
+DD_series = 1 - (close / close.rolling(252).max())
+DD_series_2y = DD_series.iloc[-504:]
+
+# Step A3: Percentile rank
+DD_pct = percentileofscore(DD_series_2y, DD_raw) / 100.0</code></pre>
+
+      <h4>Interpretation</h4>
+      <table>
+        <thead><tr><th>DD_pct Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>0.95</td><td>Current drawdown is deeper than 95% of the last 2 years — rare dip</td></tr>
+          <tr><td>0.50</td><td>Median drawdown territory — nothing unusual</td></tr>
+          <tr><td>0.10</td><td>Very shallow pullback relative to history</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-success">
+        <div class="callout-label">Why Percentile Instead of Fixed Thresholds</div>
+        A 20% drawdown on TSLA (which routinely drops 30–40%) scores differently than a 20% drawdown on MSFT (historical max ~28%). Percentile ranking automatically calibrates to each stock's volatility profile.
+      </div>
+    </div>
+
+    <!-- Component B -->
+    <div class="component-block">
+      <div class="component-label">Component B — MA200 Distance Percentile (MA_dist) — Weight: 0.4</div>
+      <p><strong>What it measures:</strong> How far below the 200-day MA is the price, relative to how far below the MA200 this stock has historically traded?</p>
+
+      <h4>Calculation</h4>
+      <pre><code># Step B1: Compute raw distance (positive when price is below MA200)
+MA200 = close.rolling(200).mean()
+MA_dist_raw = (MA200_today - close_today) / MA200_today
+
+# Step B2: If price is ABOVE MA200, this component = 0
+if MA_dist_raw <= 0:
+    MA_dist = 0.0
+else:
+    # Step B3: Percentile rank against own 2-year distribution
+    # Build series of MA200 distances (only positive values)
+    dist_series = ((close.rolling(200).mean() - close) /
+                    close.rolling(200).mean())
+    dist_series_2y = dist_series.iloc[-504:]
+
+    # Include all values (positive and negative) in percentile calc
+    # so that a positive distance ranks highly
+    MA_dist = percentileofscore(dist_series_2y, MA_dist_raw) / 100.0</code></pre>
+
+      <h4>Interpretation</h4>
+      <table>
+        <thead><tr><th>MA_dist Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>0.90</td><td>Price is further below MA200 than 90% of the last 2 years</td></tr>
+          <tr><td>0.00</td><td>Price is above MA200 — no discount from this perspective</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-info">
+        <div class="callout-label">Correction from Exhibit C Draft</div>
+        The original Exhibit C used a fixed denominator of 0.20 for normalization (<code>clip(MA_dist_raw / 0.20, 0, 1)</code>). This has been replaced with percentile-rank normalization to maintain consistency with DD_pct and ensure stock-specific calibration.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section class="section" id="s6">
+    <div class="section-number">06</div>
+    <h2>Step 2 — Dimension 2: Setup Quality (S<sub>setup</sub>)</h2>
+    <span class="weight-badge w-40">Weight: 0.40</span>
+
+    <p class="section-desc" style="margin-top:16px;">The most heavily weighted dimension. Determines whether the dip is structurally likely to reverse — not just that the stock has fallen, but that the fall is showing signs of exhaustion.</p>
+
+    <div class="formula-box">
+      <div class="formula">S<sub>setup</sub> = 0.4 × RSI<sub>pct</sub> + 0.3 × RS<sub>pct</sub> + 0.3 × Divergence</div>
+      <div class="formula-note">Range: 0.0 (no reversal setup) → 1.0 (strong reversal signals)</div>
+    </div>
+
+    <!-- Component A -->
+    <div class="component-block">
+      <div class="component-label">Component A — RSI Percentile (RSI_pct) — Weight: 0.4</div>
+      <p><strong>What it measures:</strong> How oversold is the stock relative to its own RSI history? A stock-specific adaptation of the standard RSI-14.</p>
+
+      <h4>Calculation</h4>
+      <pre><code># Step A1: Compute standard RSI-14
+delta = close.diff()
+gain = delta.where(delta > 0, 0).rolling(14).mean()
+loss = (-delta.where(delta < 0, 0)).rolling(14).mean()
+RS = gain / loss
+RSI_14 = 100 - (100 / (1 + RS))
+
+# Step A2: Get current RSI
+RSI_current = RSI_14.iloc[-1]
+
+# Step A3: Build 2-year RSI distribution
+RSI_series_2y = RSI_14.iloc[-504:]
+
+# Step A4: Invert percentile (lower RSI = higher score)
+RSI_pct = 1 - (percentileofscore(RSI_series_2y, RSI_current) / 100.0)</code></pre>
+
+      <h4>Interpretation</h4>
+      <table>
+        <thead><tr><th>RSI_pct Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>0.95</td><td>RSI is lower than 95% of the last 2 years — extreme oversold for this stock</td></tr>
+          <tr><td>0.50</td><td>RSI is at its median — neutral</td></tr>
+          <tr><td>0.05</td><td>RSI is near its 2-year high — overbought, not a dip</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-success">
+        <div class="callout-label">Why This Matters</div>
+        MSFT rarely sees RSI below 38. TSLA routinely hits RSI 25. Fixed thresholds (like RSI &lt; 35) would never trigger for MSFT and would trigger too often for TSLA. Percentile ranking ensures both stocks are measured against their own behavior.
+      </div>
+    </div>
+
+    <!-- Component B -->
+    <div class="component-block">
+      <div class="component-label">Component B — Relative Strength Percentile (RS_pct) — Weight: 0.3</div>
+      <p><strong>What it measures:</strong> How much is this stock underperforming SPY relative to its own historical norm? Detects mean-reversion opportunities in stocks that are temporarily weak against their usual pattern.</p>
+
+      <h4>Calculation</h4>
+      <pre><code># Step B1: Compute 50-day returns for stock and SPY
+stock_return_50d = (close_today - close_50d_ago) / close_50d_ago
+SPY_return_50d   = (SPY_close_today - SPY_close_50d_ago) / SPY_close_50d_ago
+
+# Step B2: Relative strength spread
+RS_current = stock_return_50d - SPY_return_50d
+
+# Step B3: Build 1-year RS distribution
+# For each day in the last 252 trading days, compute the
+# 50-day return spread vs SPY
+RS_series = []
+for i in range(-252, 0):
+    stock_ret = (close.iloc[i] - close.iloc[i-50]) / close.iloc[i-50]
+    spy_ret   = (SPY_close.iloc[i] - SPY_close.iloc[i-50]) / SPY_close.iloc[i-50]
+    RS_series.append(stock_ret - spy_ret)
+
+# Step B4: Invert percentile (weaker RS = higher score for dip-buying)
+RS_pct = 1 - (percentileofscore(RS_series, RS_current) / 100.0)</code></pre>
+
+      <h4>Interpretation</h4>
+      <table>
+        <thead><tr><th>RS_pct Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>0.90</td><td>Stock is underperforming SPY more than 90% of the past year — unusual weakness, potential mean reversion</td></tr>
+          <tr><td>0.50</td><td>Typical relative performance</td></tr>
+          <tr><td>0.10</td><td>Stock is outperforming — not a dip-buying setup</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-important">
+        <div class="callout-label">Critical Difference from Exhibit B</div>
+        Exhibit B rewarded raw outperformance (stocks beating SPY scored higher). That contradicts dip-buying — a stock that just dropped 20% will almost always be underperforming SPY. This framework inverts the logic: unusual <em>underperformance</em> relative to the stock's own history signals a mean-reversion opportunity.
+      </div>
+    </div>
+
+    <!-- Component C -->
+    <div class="component-block">
+      <div class="component-label">Component C — RSI Divergence (Divergence) — Weight: 0.3</div>
+      <p><strong>What it measures:</strong> Is selling momentum exhausting even as price continues to fall? Bullish divergence (price makes lower lows, RSI makes higher lows) is a classic reversal precursor.</p>
+
+      <h4>Calculation</h4>
+      <pre><code># Step C1: Find price lows in two windows
+recent_low_price = close.iloc[-5:].min()      # Last 5 days
+prior_low_price  = close.iloc[-15:-5].min()   # Days 6–15 ago
+
+# Step C2: Find RSI lows at those same points
+recent_low_RSI = RSI_14.iloc[-5:].min()
+prior_low_RSI  = RSI_14.iloc[-15:-5].min()
+
+# Step C3: Compute normalized changes
+# Normalize both to their own recent standard deviation
+# so that the subtraction is unit-consistent
+price_changes_20d = close.pct_change().iloc[-20:]
+RSI_changes_20d   = RSI_14.diff().iloc[-20:]
+
+std_price = price_changes_20d.std()
+std_RSI   = RSI_changes_20d.std()
+
+# Guard against division by zero
+if std_price == 0 or std_RSI == 0:
+    Divergence = 0.0
+else:
+    price_change_norm = ((recent_low_price - prior_low_price)
+                         / prior_low_price) / std_price
+    RSI_change_norm   = (recent_low_RSI - prior_low_RSI) / std_RSI
+
+    # Divergence = RSI went up (or fell less) while price went down
+    raw_div = RSI_change_norm - price_change_norm
+    Divergence = max(0.0, min(1.0, raw_div / 2.0))</code></pre>
+
+      <h4>Interpretation</h4>
+      <table>
+        <thead><tr><th>Divergence Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>0.8 – 1.0</td><td>Strong bullish divergence — price falling, momentum recovering</td></tr>
+          <tr><td>0.3 – 0.7</td><td>Moderate divergence — some selling exhaustion</td></tr>
+          <tr><td>0.0</td><td>No divergence — price and RSI falling together, dip may deepen</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-info">
+        <div class="callout-label">Correction from Exhibit C Draft</div>
+        The original formula subtracted raw price percentage change from raw RSI point change — mixing units (percentages vs. index points). This version normalizes both to standard deviations of their own recent series before comparing, making the divergence calculation dimensionally consistent.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section class="section" id="s7">
+    <div class="section-number">07</div>
+    <h2>Step 2 — Dimension 3: Confirmation (S<sub>conf</sub>)</h2>
+    <span class="weight-badge w-25">Weight: 0.25</span>
+
+    <p class="section-desc" style="margin-top:16px;">Evidence that sellers are exhausting and institutional buyers are stepping in. Lowest weight because confirmation signals lag — by the time they're strong, the best entry may have passed.</p>
+
+    <div class="formula-box">
+      <div class="formula">S<sub>conf</sub> = 0.6 × Accumulation + 0.4 × MACD<sub>turn</sub></div>
+      <div class="formula-note">Range: 0.0 (no buying confirmation) → 1.0 (strong institutional accumulation)</div>
+    </div>
+
+    <!-- Component A -->
+    <div class="component-block">
+      <div class="component-label">Component A — Accumulation Pattern — Weight: 0.6</div>
+      <p><strong>What it measures:</strong> Over the last 10 trading days, how many days showed simultaneous up-close and above-average volume? This is a multi-day institutional buying pattern, far more reliable than a single day's volume.</p>
+
+      <h4>Calculation</h4>
+      <pre><code># Step A1: Compute 50-day average volume
+vol_50d_avg = volume.rolling(50).mean()
+
+# Step A2: Count accumulation days in last 10 sessions
+acc_days = 0
+for i in range(-10, 0):
+    is_green   = close.iloc[i] > open.iloc[i]
+    high_vol   = volume.iloc[i] > vol_50d_avg.iloc[i]
+    if is_green and high_vol:
+        acc_days += 1
+
+# Step A3: Normalize to 0–1 (cap at 5 days)
+Accumulation = min(1.0, acc_days / 5.0)</code></pre>
+
+      <h4>Interpretation</h4>
+      <table>
+        <thead><tr><th>acc_days</th><th>Accumulation Score</th><th>Signal</th></tr></thead>
+        <tbody>
+          <tr><td>5+</td><td>1.0</td><td>Strong institutional buying into weakness</td></tr>
+          <tr><td>3</td><td>0.6</td><td>Moderate accumulation</td></tr>
+          <tr><td>1</td><td>0.2</td><td>Weak — could be noise</td></tr>
+          <tr><td>0</td><td>0.0</td><td>No buying pressure detected</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Component B -->
+    <div class="component-block">
+      <div class="component-label">Component B — MACD Histogram Turn (MACD_turn) — Weight: 0.4</div>
+      <p><strong>What it measures:</strong> Is the MACD histogram (12, 26, 9) transitioning from negative-and-falling to negative-and-rising (or positive)? This detects momentum shifts before they appear in price.</p>
+
+      <h4>Calculation</h4>
+      <pre><code># Step B1: Compute standard MACD
+EMA12 = close.ewm(span=12, adjust=False).mean()
+EMA26 = close.ewm(span=26, adjust=False).mean()
+MACD_line = EMA12 - EMA26
+Signal_line = MACD_line.ewm(span=9, adjust=False).mean()
+MACD_hist = MACD_line - Signal_line
+
+# Step B2: Compute slope of histogram over last 5 days
+hist_last_5 = MACD_hist.iloc[-5:].values
+hist_slope = linregress(range(5), hist_last_5).slope
+
+# Step B3: Compute stock-specific threshold
+# Use the std dev of MACD histogram over last 50 days
+hist_std_50 = MACD_hist.iloc[-50:].std()
+threshold = hist_std_50 / 5.0
+
+# Step B4: Normalize
+if threshold == 0:
+    MACD_turn = 0.0
+else:
+    MACD_turn = max(0.0, min(1.0, hist_slope / threshold))</code></pre>
+
+      <h4>Interpretation</h4>
+      <table>
+        <thead><tr><th>MACD_turn Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>0.8 – 1.0</td><td>Histogram rising sharply — strong momentum shift</td></tr>
+          <tr><td>0.3 – 0.7</td><td>Histogram flattening or slowly rising — early turn</td></tr>
+          <tr><td>0.0</td><td>Histogram still falling — momentum still deteriorating</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-info">
+        <div class="callout-label">Pinned Definition</div>
+        The original Exhibit C left the MACD threshold undefined. This version uses <code>std(MACD_hist_50d) / 5</code> as the threshold, keeping it stock-specific and continuous. The divisor of 5 ensures that a "normal" histogram slope registers as a mid-range score rather than saturating at 1.0.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8 -->
+  <section class="section" id="s8">
+    <div class="section-number">08</div>
+    <h2>Step 3 — Trend Strength Multiplier</h2>
+
+    <p class="section-desc">After computing the three-dimension composite score, apply a multiplier that rewards stocks with stronger underlying trends. This does not contradict dip-buying — it differentiates between dips in strong uptrends (more attractive) and dips in flat trends (less attractive, though still eligible).</p>
+
+    <div class="formula-box">
+      <div class="formula">Trend Multiplier = 0.70 + 0.30 × clip((MA50 / MA200 − 1) / 0.10, 0, 1)</div>
+      <div class="formula-note">Range: 0.70 (weakest eligible trend) → 1.00 (strong uptrend)</div>
+    </div>
+
+    <h3>Calculation</h3>
+    <pre><code># Step 1: Compute MAs
+MA50  = close.rolling(50).mean().iloc[-1]
+MA200 = close.rolling(200).mean().iloc[-1]
+
+# Step 2: Trend ratio
+trend_ratio = (MA50 / MA200) - 1.0
+
+# Step 3: Normalize and apply floor/ceiling
+trend_strength = max(0.0, min(1.0, trend_ratio / 0.10))
+
+# Step 4: Compute multiplier
+trend_multiplier = 0.70 + 0.30 * trend_strength</code></pre>
+
+    <h3>Behavior Examples</h3>
+    <table>
+      <thead><tr><th>MA50 vs MA200</th><th>trend_strength</th><th>Multiplier</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td>MA50 10%+ above MA200</td><td>1.0</td><td>×1.00</td><td>Strong uptrend — full score</td></tr>
+        <tr><td>MA50 5% above MA200</td><td>0.5</td><td>×0.85</td><td>Moderate uptrend — slight haircut</td></tr>
+        <tr><td>MA50 ≈ MA200</td><td>0.0</td><td>×0.70</td><td>Flat/converging — 30% discount</td></tr>
+        <tr><td>MA50 below MA200</td><td>0.0 (clipped)</td><td>×0.70</td><td>Death cross territory — minimum multiplier</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-success">
+      <div class="callout-label">Why a Multiplier Instead of an Additive Score</div>
+      An additive trend score creates the contradiction identified in the original strategy critique: stocks scoring high on "dip" would score low on "trend" and vice versa. A multiplicative adjustment avoids this — it scales the <em>total opportunity</em> up or down without creating opposing forces within the composite.
+    </div>
+  </section>
+
+  <!-- SECTION 9 -->
+  <section class="section" id="s9">
+    <div class="section-number">09</div>
+    <h2>Step 4 — Final Score Assembly</h2>
+
+    <div class="formula-box">
+      <div class="formula">Alpha Score = (0.35 × S<sub>opp</sub> + 0.40 × S<sub>setup</sub> + 0.25 × S<sub>conf</sub>) × Trend Multiplier</div>
+      <div class="formula-note">Range: 0.0 → 1.0 (theoretical max requires perfect scores on all components with a strong uptrend)</div>
+    </div>
+
+    <h3>Full Assembly Code</h3>
+    <pre><code>def compute_alpha_score(stock_data, spy_data):
+    """
+    Master function. Returns a float [0, 1] or None if gated out.
+
+    Parameters:
+        stock_data: DataFrame with columns [date, open, high, low, close, volume]
+                    Minimum 504 rows of daily data, sorted ascending by date.
+        spy_data:   DataFrame with same structure for SPY.
+
+    Returns:
+        dict with keys:
+            'ticker':           str
+            'alpha_score':      float or None
+            'eligible':         bool
+            'regime':           str ('BULL' or 'BEAR')
+            'S_opp':            float
+            'S_setup':          float
+            'S_conf':           float
+            'trend_multiplier': float
+            'components': {
+                'DD_pct':       float
+                'MA_dist':      float
+                'RSI_pct':      float
+                'RS_pct':       float
+                'Divergence':   float
+                'Accumulation': float
+                'MACD_turn':    float
+            }
+    """
+
+    # Step 0: Market Regime Gate
+    regime = check_market_regime(spy_data)
+    if regime == "BEAR" and bear_mode == "skip":
+        return {'alpha_score': None, 'eligible': False, 'regime': 'BEAR'}
+
+    # Step 1: Stock-Level Gate
+    eligible = check_stock_gate(stock_data)
+    if not eligible:
+        return {'alpha_score': 0.0, 'eligible': False, 'regime': regime}
+
+    # Step 2: Score three dimensions
+    S_opp   = compute_opportunity(stock_data)
+    S_setup = compute_setup_quality(stock_data, spy_data)
+    S_conf  = compute_confirmation(stock_data)
+
+    # Step 3: Trend multiplier
+    trend_mult = compute_trend_multiplier(stock_data)
+
+    # Step 4: Assemble
+    raw_score = (0.35 * S_opp) + (0.40 * S_setup) + (0.25 * S_conf)
+    alpha_score = raw_score * trend_mult
+
+    # Step 0 discount (if applicable)
+    if regime == "BEAR" and bear_mode == "discount":
+        alpha_score *= 0.35
+
+    return {
+        'alpha_score': round(alpha_score, 4),
+        'eligible': True,
+        'regime': regime,
+        'S_opp': round(S_opp, 4),
+        'S_setup': round(S_setup, 4),
+        'S_conf': round(S_conf, 4),
+        'trend_multiplier': round(trend_mult, 4),
+        # ... component details
+    }</code></pre>
+  </section>
+
+  <!-- SECTION 10 -->
+  <section class="section" id="s10">
+    <div class="section-number">10</div>
+    <h2>Step 5 — Decision Logic &amp; Output</h2>
+
+    <h3>Monthly Process</h3>
+    <pre><code>def monthly_selection(universe, spy_data, stock_data_dict,
+                      bear_mode="skip", threshold=0.55):
+    """
+    Run on the last trading day of each month (or any chosen day).
+
+    Parameters:
+        universe:        list of 12 ticker strings
+        spy_data:        DataFrame for SPY
+        stock_data_dict: dict mapping ticker -> DataFrame
+        bear_mode:       "skip" or "discount"
+        threshold:       minimum Alpha Score to be a candidate (default 0.55)
+
+    Returns:
+        list of dicts, sorted by alpha_score descending.
+        Each dict contains the full output from compute_alpha_score().
+    """
+
+    results = []
+    for ticker in universe:
+        result = compute_alpha_score(
+            stock_data_dict[ticker], spy_data
+        )
+        result['ticker'] = ticker
+        results.append(result)
+
+    # Filter: eligible + above threshold
+    candidates = [r for r in results
+                  if r['eligible'] and
+                  r['alpha_score'] is not None and
+                  r['alpha_score'] >= threshold]
+
+    # Sort descending
+    candidates.sort(key=lambda x: x['alpha_score'], reverse=True)
+
+    # Return top 3 for fundamental review
+    return candidates[:3]</code></pre>
+
+    <h3>Decision Workflow</h3>
+    <div class="flow">
+      <div class="flow-step">Run monthly_selection()</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Get top 2–3 candidates</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step active">Manual fundamental review</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Invest in 1 stock</div>
+    </div>
+
+    <h3>Output Format</h3>
+    <pre><code># Example output
+[
+  {
+    "ticker": "META",
+    "alpha_score": 0.7823,
+    "S_opp": 0.85,
+    "S_setup": 0.78,
+    "S_conf": 0.62,
+    "trend_multiplier": 0.94,
+    "regime": "BULL",
+    "eligible": true,
+    "components": {
+      "DD_pct": 0.88,
+      "MA_dist": 0.79,
+      "RSI_pct": 0.82,
+      "RS_pct": 0.74,
+      "Divergence": 0.61,
+      "Accumulation": 0.60,
+      "MACD_turn": 0.45
+    }
+  },
+  ...
+]</code></pre>
+
+    <div class="callout callout-important">
+      <div class="callout-label">Threshold Guidance</div>
+      The default threshold of 0.55 is a starting point. During backtesting (Section 14), calibrate this value. If the threshold produces too few candidates most months (&lt;1 per month on average), lower it. If it produces too many (&gt;5), raise it. The threshold should yield 1–3 candidates in a typical month.
+    </div>
+  </section>
+
+  <!-- SECTION 11 -->
+  <section class="section" id="s11">
+    <div class="section-number">11</div>
+    <h2>Optional Adjustments</h2>
+    <p class="section-desc">These are post-score multipliers that can be toggled on or off. They address specific edge cases. Apply after Step 4 (after the Trend Multiplier) but before the threshold filter.</p>
+
+    <h3>11A. Value Trap Penalty</h3>
+    <p><strong>Problem:</strong> A stock can be below its MA200 (scoring well on Opportunity) while also showing persistently negative relative strength. This combination often indicates a structural problem rather than a temporary dip.</p>
+    <pre><code># Apply after computing Alpha Score
+if close_today < MA200_today and RS_current < 0:
+    alpha_score *= 0.75  # 25% penalty</code></pre>
+
+    <div class="callout callout-info">
+      <div class="callout-label">When to Enable</div>
+      Enable this if backtesting shows that stocks scoring well on Opportunity but poorly on RS_pct tend to underperform over 6–12 months. This penalty stacks with the trend multiplier — a stock with a weak trend AND value trap characteristics could see its score reduced to ~52% of the raw composite (0.70 × 0.75).
+    </div>
+
+    <h3>11B. Volatility Adjustment</h3>
+    <p><strong>Problem:</strong> Two stocks with identical Alpha Scores may have very different volatility profiles. A 20% drawdown on a low-volatility stock is a more "meaningful" signal than on a high-volatility stock (which already gets partially handled by percentile normalization, but this adds a direct preference for stable dips).</p>
+    <pre><code># Compute 20-day realized volatility (annualized)
+daily_returns = close.pct_change().iloc[-20:]
+vol_20d = daily_returns.std()
+
+# Normalize: stocks with vol > 5% daily std get penalized
+penalty = max(0.0, min(1.0, vol_20d / 0.05))
+alpha_score *= (1 - 0.3 * penalty)  # Max 30% penalty for very volatile stocks</code></pre>
+
+    <div class="callout callout-important">
+      <div class="callout-label">Caution</div>
+      This adjustment inherently favors lower-volatility stocks (MSFT, AAPL) over higher-volatility ones (TSLA, AMD). If your investment thesis relies on capturing larger swings in volatile names, disable this adjustment. It is most useful if you prefer capital preservation during the recovery period.
+    </div>
+  </section>
+
+  <!-- SECTION 12 -->
+  <section class="section" id="s12">
+    <div class="section-number">12</div>
+    <h2>Variable Reference &amp; Glossary</h2>
+
+    <h3>All Variables</h3>
+
+    <div class="component-block" style="padding: 16px 24px;">
+      <div class="var-def"><div class="var-name">close</div><div class="var-desc">Split-adjusted daily closing price series</div></div>
+      <div class="var-def"><div class="var-name">open</div><div class="var-desc">Daily opening price series</div></div>
+      <div class="var-def"><div class="var-name">high</div><div class="var-desc">Daily high price series</div></div>
+      <div class="var-def"><div class="var-name">low</div><div class="var-desc">Daily low price series</div></div>
+      <div class="var-def"><div class="var-name">volume</div><div class="var-desc">Daily trading volume series</div></div>
+      <div class="var-def"><div class="var-name">MA50</div><div class="var-desc">50-day simple moving average of close</div></div>
+      <div class="var-def"><div class="var-name">MA200</div><div class="var-desc">200-day simple moving average of close</div></div>
+      <div class="var-def"><div class="var-name">high_52w</div><div class="var-desc">Rolling 252-day maximum of close</div></div>
+      <div class="var-def"><div class="var-name">DD_raw</div><div class="var-desc">Current drawdown: 1 − (close / high_52w)</div></div>
+      <div class="var-def"><div class="var-name">DD_pct</div><div class="var-desc">Percentile rank of DD_raw within 2-year DD distribution [0, 1]</div></div>
+      <div class="var-def"><div class="var-name">MA_dist_raw</div><div class="var-desc">(MA200 − close) / MA200; positive when price below MA200</div></div>
+      <div class="var-def"><div class="var-name">MA_dist</div><div class="var-desc">Percentile rank of MA_dist_raw within 2-year distribution [0, 1]</div></div>
+      <div class="var-def"><div class="var-name">RSI_14</div><div class="var-desc">Standard 14-period Relative Strength Index</div></div>
+      <div class="var-def"><div class="var-name">RSI_pct</div><div class="var-desc">1 − percentile rank of RSI_14 within 2-year RSI distribution [0, 1]</div></div>
+      <div class="var-def"><div class="var-name">RS_current</div><div class="var-desc">50-day stock return minus 50-day SPY return</div></div>
+      <div class="var-def"><div class="var-name">RS_pct</div><div class="var-desc">1 − percentile rank of RS_current within 1-year RS distribution [0, 1]</div></div>
+      <div class="var-def"><div class="var-name">Divergence</div><div class="var-desc">Normalized RSI-vs-price divergence over 15-day window [0, 1]</div></div>
+      <div class="var-def"><div class="var-name">acc_days</div><div class="var-desc">Count of days (last 10) where close &gt; open AND volume &gt; vol_50d_avg</div></div>
+      <div class="var-def"><div class="var-name">Accumulation</div><div class="var-desc">min(1.0, acc_days / 5.0)</div></div>
+      <div class="var-def"><div class="var-name">MACD_hist</div><div class="var-desc">MACD line (12,26) minus signal line (9)</div></div>
+      <div class="var-def"><div class="var-name">MACD_turn</div><div class="var-desc">Normalized slope of MACD_hist over 5 days [0, 1]</div></div>
+      <div class="var-def"><div class="var-name">trend_multiplier</div><div class="var-desc">0.70 + 0.30 × clip((MA50/MA200 − 1) / 0.10, 0, 1)</div></div>
+      <div class="var-def"><div class="var-name">alpha_score</div><div class="var-desc">Final composite score after all multipliers</div></div>
+    </div>
+
+    <h3>Key Library Dependencies</h3>
+    <pre><code>import pandas as pd
+import numpy as np
+from scipy.stats import linregress, percentileofscore</code></pre>
+  </section>
+
+  <!-- SECTION 13 -->
+  <section class="section" id="s13">
+    <div class="section-number">13</div>
+    <h2>Edge Cases &amp; Error Handling</h2>
+
+    <table>
+      <thead><tr><th>Scenario</th><th>Handling</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Stock has &lt; 504 days of data</td>
+          <td>Use all available data for percentile calculations but require minimum 252 days (1 year). If &lt; 252 days, exclude stock with a warning.</td>
+        </tr>
+        <tr>
+          <td>Stock is recently IPO'd (&lt; 200 days)</td>
+          <td>Cannot compute MA200. Exclude from scoring entirely. Log as "insufficient data."</td>
+        </tr>
+        <tr>
+          <td>Volume is 0 on a trading day</td>
+          <td>Likely a data error or holiday. Exclude that day from volume-based calculations. Do not count it as an accumulation day.</td>
+        </tr>
+        <tr>
+          <td>Stock split causes price discontinuity</td>
+          <td>Use split-adjusted data only. If using a provider like <code>yfinance</code>, use <code>Adj Close</code> and recompute open/high/low proportionally.</td>
+        </tr>
+        <tr>
+          <td>Division by zero in std calculations</td>
+          <td>If <code>std_price == 0</code> or <code>std_RSI == 0</code> (stock price unchanged for 20 days), set that component to 0.0.</td>
+        </tr>
+        <tr>
+          <td>All 12 stocks fail the stock-level gate</td>
+          <td>Return empty candidate list. This is a valid outcome — it means no stock in the universe has a structurally intact uptrend. Do not invest.</td>
+        </tr>
+        <tr>
+          <td>No stock passes the threshold</td>
+          <td>Return empty candidate list. No stock offers a sufficiently attractive entry this month. This is expected to happen in some months.</td>
+        </tr>
+        <tr>
+          <td>Multiple stocks have identical Alpha Scores</td>
+          <td>Break ties by S_setup (higher is better). If still tied, break by S_opp. If still tied, select the stock with lower 20-day realized volatility.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 14 -->
+  <section class="section" id="s14">
+    <div class="section-number">14</div>
+    <h2>Backtest Specification</h2>
+    <p class="section-desc">Before deploying capital, validate this framework against historical data. The backtest simulates running the monthly selection process on the last trading day of each month and tracking forward returns.</p>
+
+    <h3>Backtest Parameters</h3>
+    <table>
+      <thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Period</td><td>Jan 2018 – present</td><td>Covers COVID crash, 2022 bear, 2023–24 recovery</td></tr>
+        <tr><td>Execution day</td><td>Last trading day of each month</td><td>Score computed at close; buy at next day's open</td></tr>
+        <tr><td>Hold period</td><td>30 calendar days (or until next monthly run)</td><td>Sell at next month's open, then re-score</td></tr>
+        <tr><td>Position size</td><td>Equal dollar amount each month</td><td>Simulates fixed monthly investment</td></tr>
+        <tr><td>Benchmark</td><td>SPY buy-and-hold over same period</td><td>Also track equal-weight portfolio of all 12 stocks</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Metrics to Track</h3>
+    <pre><code># For each monthly pick:
+forward_return_1m  = (sell_price - buy_price) / buy_price
+forward_return_3m  = return over 3 months from buy date
+forward_return_6m  = return over 6 months from buy date
+
+# Aggregate metrics:
+win_rate           = % of months with positive forward_return_1m
+avg_winner         = mean return of winning months
+avg_loser          = mean return of losing months
+profit_factor      = sum(winners) / abs(sum(losers))
+max_drawdown       = worst peak-to-trough of cumulative equity curve
+sharpe_ratio       = annualized (mean monthly return / std monthly return)
+calmar_ratio       = annualized return / max drawdown
+
+# Compare:
+alpha_vs_spy       = strategy cumulative return - SPY cumulative return
+alpha_vs_equal_wt  = strategy return - equal-weight universe return</code></pre>
+
+    <h3>Validation Checks</h3>
+    <div class="callout callout-important">
+      <div class="callout-label">Minimum Viable Results</div>
+      The strategy should demonstrate all of the following against the backtest period to be considered deployable: win rate above 55% on 1-month forward returns; profit factor above 1.3; positive alpha vs SPY over the full period; no single month loss exceeding 15% (if this occurs, investigate whether the gates failed). If any of these conditions are not met, revisit the weights, thresholds, or component definitions before investing real capital.
+    </div>
+
+    <h3>Sensitivity Analysis</h3>
+    <p>Run the backtest multiple times with the following variations and compare results. The framework should be robust — small changes in parameters should not dramatically alter performance.</p>
+    <table>
+      <thead><tr><th>Parameter to Vary</th><th>Range to Test</th></tr></thead>
+      <tbody>
+        <tr><td>Dimension weights</td><td>Shift ±0.05 on each weight (keeping sum = 1.0)</td></tr>
+        <tr><td>Threshold</td><td>0.40, 0.50, 0.55, 0.60, 0.70</td></tr>
+        <tr><td>Trend multiplier floor</td><td>0.60, 0.70, 0.80</td></tr>
+        <tr><td>Lookback for percentiles</td><td>1 year (252d) vs 2 years (504d)</td></tr>
+        <tr><td>Accumulation window</td><td>5 days, 10 days, 15 days</td></tr>
+        <tr><td>RSI period</td><td>10, 14, 20</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr>
+
+  <footer style="text-align: center; color: var(--text-dim); font-size: 13px; padding: 20px 0;">
+    <p>Exhibit C — Alpha Score Technical Reference Document v1.0</p>
+    <p style="margin-top:6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">Built for implementation in Python 3.10+ with pandas, numpy, scipy</p>
+  </footer>
+
+</div>
+</body>
+</html>

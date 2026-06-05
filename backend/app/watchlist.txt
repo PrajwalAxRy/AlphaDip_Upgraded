@@ -1,0 +1,70 @@
+# One symbol per line. Lines starting with # are ignored.
+
+# --- Original core (AI / semis / megacap tech) ---
+TSM
+ASML
+AAPL
+MSFT
+GOOGL
+AMZN
+NVDA
+META
+# TSLA  # CUT: 2026 FCF ~-$8.5B; terminal value rests on unproven Robotaxi/Optimus
+AVGO
+ANET
+
+# --- Semis & AI hardware ---
+# AMD   # CUT: no wide moat; no CUDA-equivalent ecosystem lock-in; commoditized CPU/GPU vs NVDA and Intel
+# LRCX  # CUT: capex-cyclical equipment (20-30% revenue swings in down-cycles); KLAC is the stickiest semi equipment name -- keep only one
+KLAC
+# AMAT  # CUT: same cyclicality concern as LRCX; process control (KLAC) has higher switching costs than deposition/etch
+ARM
+# QCOM  # CUT: revenue declining ~3% YoY, handsets -13%, Apple in-house modem loss looming
+# TXN   # CUT: industrial/auto analog in multi-year inventory correction; no direct AI exposure; steady dividend compounder but not a growth compounder for a 10yr horizon
+# VRT   # CUT: data center power infra is cyclical capex, not recurring software revenue; no wide moat evidence
+# MRVL  # CUT: narrow moat only; concentrated customer risk (AWS Trainium2); execution risk
+
+# --- Software / cloud ---
+# ORCL  # CUT: -$24.7B trailing FCF, $134.6B debt, OpenAI-concentrated backlog
+# CRM   # CUT: moat downgraded wide->narrow; AI threatens seat-based SaaS model
+# ADBE  # CUT: moat->narrow; Firefly self-cannibalizing; ~65% off peak
+# NOW   # CUT: moat wide->narrow; rich multiple + AI-disruption overhang
+PANW
+# CRWD  # CUT: "priced for perfection" -- fell double digits on an earnings beat
+SNPS
+CDNS
+# INTU  # CUT: Morningstar downgraded moat wide->narrow (Mar 2026); LLMs directly targeting TurboTax/QuickBooks switching costs; flat-to-declining user growth risk as AI tax agents mature
+
+# --- Platform / internet ---
+# NFLX  # CUT: subscriber growth decelerating in developed markets; content costs escalating (NFL/WWE/live sports); mid-single-digit revenue growth base case -- not certain-to-compound at the level of other holdings
+# UBER  # CUT: AV (Waymo/Tesla) is a 10yr existential question on the driver-supply moat; dispatch-layer margin thesis unproven; FCF track record too short
+
+# --- Payments ---
+V
+MA
+# FI    # CUT: low-single-digit organic growth; crowded SMB acquiring market (Square/Toast/Stripe); narrower moat than V/MA and insufficient growth certainty for a 10yr hold
+
+# --- Financial data / exchanges ---
+SPGI
+MCO
+MSCI
+ICE
+FICO
+
+# --- Healthcare ---
+LLY
+# UNH   # CUT: first revenue contraction in ~30 yrs + Medicare/regulatory squeeze
+ISRG
+# TMO   # CUT: only ~2-3% organic growth -- fails the strict high-conviction growth bar
+
+# --- Consumer & staples ---
+COST
+# WMT   # CUT: low-growth defensive (strict "must grow" rule) -- most likely to revisit via retail-media
+# PG    # CUT: staples, low-single-digit organic growth -- fails strict growth bar
+# KO    # CUT: staples, low-single-digit growth -- fails strict growth bar
+
+# --- Compounders ---
+CNSWF
+
+# --- Financials / capital markets (legacy grouping, now merged above) ---
+# BRK-B  # CUT: market-like returns + cash drag -- not high-conviction growth

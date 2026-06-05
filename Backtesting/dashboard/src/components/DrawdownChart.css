@@ -1,0 +1,8 @@
+.dd-panel {
+  display: flex;
+  flex-direction: column;
+}
+.dd-chart-wrap {
+  margin-top: var(--space-sm);
+  flex: 1;
+}

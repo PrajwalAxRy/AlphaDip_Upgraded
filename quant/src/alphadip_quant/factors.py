@@ -1,0 +1,221 @@
+"""Factor library — pure functions on pandas Series/DataFrame, point-in-time safe.
+
+Every function returns a full-history Series (value at t uses only data <= t) unless
+documented otherwise, so the same code drives the live dashboard (last row) and the
+backtest (every row).
+
+Two groups:
+  * Legacy components — reproduce today's dashboard score exactly (golden test).
+  * Evidence-based factors — IBS, RSI(2), ATR-distance, volume gate, regime filters,
+    plus conditioning inputs (PTH, turnover, SPY-residual, earnings mask).
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from .compat import pct_change
+
+# ════════════════════════════════════════════════════════════════════════
+# Shared primitives
+# ════════════════════════════════════════════════════════════════════════
+
+
+def sma(series: pd.Series, period: int) -> pd.Series:
+    return series.rolling(period).mean()
+
+
+def rsi_sma(close: pd.Series, period: int = 14) -> pd.Series:
+    """RSI using simple rolling means of gains/losses.
+
+    This matches the LEGACY dashboard implementation exactly (it used
+    ``rolling(period).mean()``, not Wilder smoothing). Used by the legacy golden score.
+    """
+    delta = close.diff()
+    gain = delta.clip(lower=0).rolling(period).mean()
+    loss = (-delta.clip(upper=0)).rolling(period).mean()
+    rs = gain / loss
+    return 100.0 - (100.0 / (1.0 + rs))
+
+
+def rsi_wilder(close: pd.Series, period: int = 14) -> pd.Series:
+    """RSI with Wilder's exponential smoothing (the textbook definition)."""
+    delta = close.diff()
+    gain = delta.clip(lower=0)
+    loss = -delta.clip(upper=0)
+    avg_gain = gain.ewm(alpha=1.0 / period, adjust=False, min_periods=period).mean()
+    avg_loss = loss.ewm(alpha=1.0 / period, adjust=False, min_periods=period).mean()
+    rs = avg_gain / avg_loss
+    return 100.0 - (100.0 / (1.0 + rs))
+
+
+def rsi2(close: pd.Series) -> pd.Series:
+    """Connors-style very-short RSI(2). Deeper oversold (toward 0) = stronger signal."""
+    return rsi_wilder(close, period=2)
+
+
+def atr(high: pd.Series, low: pd.Series, close: pd.Series, period: int = 14) -> pd.Series:
+    """Average True Range (Wilder). Volatility unit for normalizing dip depth."""
+    prev_close = close.shift(1)
+    tr = pd.concat(
+        [(high - low), (high - prev_close).abs(), (low - prev_close).abs()],
+        axis=1,
+    ).max(axis=1)
+    return tr.ewm(alpha=1.0 / period, adjust=False, min_periods=period).mean()
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Legacy score components (reproduce today's dashboard exactly)
+# ════════════════════════════════════════════════════════════════════════
+
+
+def legacy_range_score(high: pd.Series, low: pd.Series, close: pd.Series, period: int = 21) -> pd.Series:
+    """100 - position-in-trailing-band (%). Low in range -> high score."""
+    month_high = high.rolling(period).max()
+    month_low = low.rolling(period).min()
+    span = month_high - month_low
+    range_pct = (close - month_low) / span.replace(0.0, np.nan) * 100.0
+    return (100.0 - range_pct).clip(lower=0.0)
+
+
+def legacy_rsi_score(close: pd.Series, period: int = 14) -> pd.Series:
+    """(70 - RSI) * 2 clamped to [0,100]. Non-finite RSI -> treated as 50 (neutral)."""
+    rsi = rsi_sma(close, period).replace([np.inf, -np.inf], np.nan).fillna(50.0)
+    return ((70.0 - rsi) * 2.0).clip(lower=0.0, upper=100.0)
+
+
+def legacy_trend_score(close: pd.Series, fast: int = 20, slow: int = 50) -> pd.Series:
+    """Binary 65/35 on SMA(fast) > SMA(slow)."""
+    up = sma(close, fast) > sma(close, slow)
+    return up.map({True: 65.0, False: 35.0}).astype("float64")
+
+
+def legacy_volume_score(close: pd.Series, volume: pd.Series, period: int = 21) -> pd.Series:
+    """vol_ratio*50 capped at 100 on a down day; flat 50 otherwise."""
+    vol_avg = volume.rolling(period).mean()
+    vol_ratio = volume / vol_avg
+    price_fell = close < close.shift(1)
+    scored = (vol_ratio * 50.0).clip(upper=100.0)
+    return scored.where(price_fell, 50.0)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Evidence-based factors
+# ════════════════════════════════════════════════════════════════════════
+
+
+def ibs(high: pd.Series, low: pd.Series, close: pd.Series) -> pd.Series:
+    """Internal Bar Strength = (Close - Low) / (High - Low), in [0,1].
+
+    Low IBS (<0.2) = close near the day's low = bullish next-day mean reversion.
+    """
+    span = (high - low).replace(0.0, np.nan)
+    return ((close - low) / span).clip(lower=0.0, upper=1.0)
+
+
+def atr_distance(close: pd.Series, ma_period: int = 50, atr_period: int = 14,
+                 high: pd.Series | None = None, low: pd.Series | None = None) -> pd.Series:
+    """Distance below a moving average measured in ATR units: (MA - close) / ATR.
+
+    Positive = price is below its MA (a dip); magnitude is volatility-normalized so
+    a 3% drop in a calm name and a 3% drop in a wild name are comparable. If high/low
+    are not supplied, ATR falls back to an absolute-return proxy on close.
+    """
+    ma = sma(close, ma_period)
+    if high is not None and low is not None:
+        a = atr(high, low, close, atr_period)
+    else:
+        a = close.diff().abs().ewm(alpha=1.0 / atr_period, adjust=False,
+                                   min_periods=atr_period).mean()
+    return (ma - close) / a.replace(0.0, np.nan)
+
+
+def volume_gate(close: pd.Series, volume: pd.Series, period: int = 21,
+                max_boost: float = 0.5, ref_ratio: float = 2.0) -> pd.Series:
+    """Multiplier in [1, 1+max_boost]; >1 ONLY on high-volume down days (capitulation).
+
+    Research: the mean-reversion edge concentrates on high-volume days. On up days or
+    normal-volume days the gate is neutral (1.0), so it amplifies rather than dilutes.
+    """
+    vol_avg = volume.rolling(period).mean()
+    vol_ratio = (volume / vol_avg).clip(lower=0.0)
+    price_fell = close < close.shift(1)
+    excess = ((vol_ratio - 1.0) / (ref_ratio - 1.0)).clip(lower=0.0, upper=1.0)
+    boost = 1.0 + max_boost * excess
+    return boost.where(price_fell, 1.0)
+
+
+def trend_filter_200(close: pd.Series, period: int = 200) -> pd.Series:
+    """Boolean Series: True when close >= SMA(period). Connors regime gate."""
+    return close >= sma(close, period)
+
+
+def vol_regime_scaler(close: pd.Series, window: int = 20, lookback: int = 252,
+                      floor: float = 0.5) -> pd.Series:
+    """Scaler in [floor, 1]: dip-buying is rewarded more in higher-volatility regimes.
+
+    Realized vol is ranked against its own trailing distribution; low-vol (calm)
+    regimes are scaled toward ``floor``, high-vol regimes toward 1.0.
+    """
+    daily = pct_change(close)
+    rv = daily.rolling(window).std()
+    rank = rv.rolling(lookback, min_periods=window).apply(
+        lambda a: (a[-1] >= a).mean() if np.isfinite(a[-1]) else np.nan, raw=True
+    )
+    return floor + (1.0 - floor) * rank
+
+
+def price_to_52w_high(close: pd.Series, window: int = 252) -> pd.Series:
+    """close / trailing 52-week high, in (0,1]. Low PTH = far below highs."""
+    hi = close.rolling(window, min_periods=20).max()
+    return close / hi.replace(0.0, np.nan)
+
+
+def turnover(volume: pd.Series, shares_out: float | pd.Series | None) -> pd.Series:
+    """Share turnover = volume / shares outstanding. Neutral (NaN) if shares unknown."""
+    if shares_out is None:
+        return pd.Series(np.nan, index=volume.index)
+    return volume / shares_out
+
+
+def residual_vs_spy(close: pd.Series, spy_close: pd.Series | None,
+                    window: int = 20) -> pd.Series:
+    """Stock's recent return minus its beta-adjusted SPY return (idiosyncratic move).
+
+    A drop that is purely market-driven is less of a mean-reversion opportunity than an
+    idiosyncratic, stock-specific drop. Negative values = stock fell more than market
+    explains. Neutral (NaN) if SPY unavailable.
+    """
+    if spy_close is None:
+        return pd.Series(np.nan, index=close.index)
+    r = pct_change(close)
+    rm = pct_change(spy_close.reindex(close.index).ffill())
+    cov = r.rolling(window).cov(rm)
+    var = rm.rolling(window).var()
+    beta = cov / var.replace(0.0, np.nan)
+    stock_ret = close / close.shift(window) - 1.0
+    mkt_ret = spy_close.reindex(close.index).ffill()
+    mkt_ret = mkt_ret / mkt_ret.shift(window) - 1.0
+    return stock_ret - beta * mkt_ret
+
+
+def earnings_drop_mask(close: pd.Series, earnings_dates: list[pd.Timestamp] | None,
+                       window: int = 3, drop_thresh: float = -0.05) -> pd.Series:
+    """Boolean Series: True where a recent drop is earnings-driven (a falling knife).
+
+    Earnings-driven drops tend to DRIFT (PEAD), not revert, so we exclude them. For
+    each row we check whether an earnings date fell within the last ``window`` trading
+    days AND the cumulative return over that window is below ``drop_thresh``. Empty
+    earnings list -> all False (neutral).
+    """
+    mask = pd.Series(False, index=close.index)
+    if not earnings_dates:
+        return mask
+    ret_w = close / close.shift(window) - 1.0
+    ed = pd.DatetimeIndex(earnings_dates)
+    for i, ts in enumerate(close.index):
+        lo = close.index[max(0, i - window)]
+        had_earnings = ((ed > lo) & (ed <= ts)).any()
+        if had_earnings and pd.notna(ret_w.iloc[i]) and ret_w.iloc[i] <= drop_thresh:
+            mask.iloc[i] = True
+    return mask

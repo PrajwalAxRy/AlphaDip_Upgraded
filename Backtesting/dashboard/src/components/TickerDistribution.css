@@ -1,0 +1,8 @@
+.ticker-panel {
+  display: flex;
+  flex-direction: column;
+}
+.ticker-chart-wrap {
+  margin-top: var(--space-sm);
+  flex: 1;
+}
