@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_D2_legacy_no_volume(cls) -> "ScoreConfig":
+        c = cls(profile="legacy"); c.legacy_w_range = 0.40; c.legacy_w_rsi = 0.40; c.legacy_w_trend = 0.20; c.legacy_w_volume = 0.0; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
