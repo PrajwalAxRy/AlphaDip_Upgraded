@@ -1,0 +1,37 @@
+{
+  "mode": "walk_forward",
+  "branch": "v3_t3_top10",
+  "wf": {
+    "stitched_sharpe": 1.361,
+    "dsr": 0.9791,
+    "ann_sr": 1.361,
+    "pbo": null,
+    "n_windows": 6,
+    "n_trials": 6,
+    "per_window_sharpes": [
+      1.913,
+      -0.733,
+      2.354,
+      1.279,
+      1.067,
+      3.102
+    ],
+    "per_window_sharpe_std": 1.2034,
+    "per_window_trade_counts": [
+      28,
+      40,
+      33,
+      22,
+      37,
+      18
+    ],
+    "per_window_cagrs": [
+      0.2815,
+      -0.2066,
+      0.6245,
+      0.2948,
+      0.2278,
+      2.5441
+    ]
+  }
+}
