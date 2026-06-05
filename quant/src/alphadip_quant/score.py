@@ -114,6 +114,10 @@ class ScoreConfig:
     def improved(cls) -> "ScoreConfig":
         return cls(profile="improved")
 
+    @classmethod
+    def exp_K1_K0_minus_pth(cls) -> "ScoreConfig":
+        c = cls(profile="improved"); c.improved_use_stoch_k = True; c.w_ibs = 0.25; c.w_rsi2 = 0.25; c.w_atr_dist = 0.20; c.w_range = 0.10; c.w_stoch_k = 0.20; c.use_pth_turnover = False; return c
+
 
 # ════════════════════════════════════════════════════════════════════════
 # Legacy composition (exact reproduction of today's dashboard)
