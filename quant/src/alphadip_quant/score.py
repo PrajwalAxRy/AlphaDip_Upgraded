@@ -115,6 +115,30 @@ class ScoreConfig:
         return cls(profile="improved")
 
     @classmethod
+    def v3_t2_atr030(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.legacy_w_range = 0.40; c.legacy_w_rsi = 0.40; c.legacy_w_trend = 0.20; c.legacy_w_volume = 0.0; c.legacy_ext_use_atr_dist = True; c.legacy_ext_w_atr_dist = 0.30; return c
+
+    @classmethod
+    def v3_t2_atr025(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.legacy_w_range = 0.40; c.legacy_w_rsi = 0.40; c.legacy_w_trend = 0.20; c.legacy_w_volume = 0.0; c.legacy_ext_use_atr_dist = True; c.legacy_ext_w_atr_dist = 0.25; return c
+
+    @classmethod
+    def v3_t2_atr035(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.legacy_w_range = 0.40; c.legacy_w_rsi = 0.40; c.legacy_w_trend = 0.20; c.legacy_w_volume = 0.0; c.legacy_ext_use_atr_dist = True; c.legacy_ext_w_atr_dist = 0.35; return c
+
+    @classmethod
+    def v3_t2_vol005(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.legacy_w_range = 0.40; c.legacy_w_rsi = 0.40; c.legacy_w_trend = 0.20; c.legacy_w_volume = 0.05; c.legacy_ext_use_atr_dist = True; c.legacy_ext_w_atr_dist = 0.30; return c
+
+    @classmethod
+    def v3_t2_bt60(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.buy_threshold = 60.0; c.legacy_w_range = 0.40; c.legacy_w_rsi = 0.40; c.legacy_w_trend = 0.20; c.legacy_w_volume = 0.0; c.legacy_ext_use_atr_dist = True; c.legacy_ext_w_atr_dist = 0.30; return c
+
+    @classmethod
+    def v3_t2_bt70(cls) -> "ScoreConfig":
+        c = cls(profile="legacy_ext"); c.buy_threshold = 70.0; c.legacy_w_range = 0.40; c.legacy_w_rsi = 0.40; c.legacy_w_trend = 0.20; c.legacy_w_volume = 0.0; c.legacy_ext_use_atr_dist = True; c.legacy_ext_w_atr_dist = 0.30; return c
+
+    @classmethod
     def exp_A4_legacy_bt70(cls) -> "ScoreConfig":
         c = cls(profile="legacy"); c.buy_threshold = 70.0; return c
 

@@ -150,14 +150,14 @@ def _print_compare(legacy: dict, improved: dict, bench: dict) -> None:
 
 
 def _search_space() -> list[ScoreConfig]:
-    space = [ScoreConfig.legacy()]
-    for bt in (55, 60, 65):
-        for w in [(0.30, 0.30, 0.25, 0.15), (0.25, 0.35, 0.25, 0.15), (0.35, 0.25, 0.25, 0.15)]:
-            c = ScoreConfig.improved()
-            c.buy_threshold = bt
-            c.w_ibs, c.w_rsi2, c.w_atr_dist, c.w_range = w
-            space.append(c)
-    return space
+    return [
+        ScoreConfig.v3_t2_atr030(),
+        ScoreConfig.v3_t2_atr025(),
+        ScoreConfig.v3_t2_atr035(),
+        ScoreConfig.v3_t2_vol005(),
+        ScoreConfig.v3_t2_bt60(),
+        ScoreConfig.v3_t2_bt70(),
+    ]
 
 
 def _resolve_config(name: str) -> ScoreConfig:
