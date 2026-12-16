@@ -11,6 +11,32 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
+@dataclass
+class MomentumScore:
+    """Output of score_momentum() — distinct from the mean-reversion BUY/DCA/WAIT shape.
+
+    score: 0-100 composite, after penalties/bonuses.
+    stage: human-readable label (Strong Rally / Trending / Pullback in Uptrend /
+           Neutral / Stretched / Late / No Trend).
+    components: per-factor raw values + applied penalties/bonuses for inspection.
+    latest_50dma, latest_200dma: surfaced so the sell-signal layer can do a live
+           death-cross check without re-fetching/computing.
+    """
+    symbol: str
+    score: int
+    stage: str
+    components: dict
+    latest_50dma: float | None
+    latest_200dma: float | None
+    last_close: float | None
+    as_of: pd.Timestamp | None
+    # Improved-profile fields (None under the legacy profile / older caches).
+    core_rank: float | None = None       # 0-100 percentile of the price-only core composite
+    overextension: float | None = None   # 0-100, higher = more stretched above its MAs
+    overext_band: str | None = None      # "normal" | "reduced" | "wait"
+    eligible: bool | None = None         # passed the trend gate (close>200dma & 50>200)
+
+
 _REQUIRED = ("open", "high", "low", "close", "volume")
 
 # Maps the many column spellings we see in the wild -> canonical lowercase names.

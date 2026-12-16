@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from . import factors as F
-from .datatypes import Panel
+from .datatypes import MomentumScore, Panel
 from .normalization import rolling_orthogonalize, rolling_zscore
 
 LABEL_BUY = "BUY"
@@ -370,3 +370,16 @@ def compute_confidence_latest(
     components = {k: (round(float(v), 4) if isinstance(v, (int, float, np.floating)) and np.isfinite(v) else None)
                  for k, v in last.items()}
     return score, label, components
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Momentum scoring lives in momentum.py (config-driven legacy + improved
+# profiles). Re-exported here so ``from .score import score_momentum`` and the
+# package __init__ keep working unchanged.
+# ════════════════════════════════════════════════════════════════════════
+
+from .momentum import (  # noqa: E402
+    MomentumConfig,
+    score_momentum,
+    score_momentum_universe,
+)

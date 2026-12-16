@@ -1,0 +1,122 @@
+{
+  "AAPL": {
+    "score": 60,
+    "stage": "Neutral",
+    "mom_12_1": 0.2726,
+    "dist_from_52w_high": -0.1134,
+    "dist_from_50dma": -0.0274,
+    "rsi_14": 46.9,
+    "days_above_50dma": 0,
+    "raw_composite": 60.45,
+    "penalty": 0.0,
+    "bonus": 0.0
+  },
+  "MSFT": {
+    "score": 34,
+    "stage": "No Trend",
+    "mom_12_1": 0.1045,
+    "dist_from_52w_high": -0.3104,
+    "dist_from_50dma": -0.0689,
+    "rsi_14": 38.8,
+    "days_above_50dma": 0,
+    "raw_composite": 34.47,
+    "penalty": 0.0,
+    "bonus": 0.0
+  },
+  "NVDA": {
+    "score": 63,
+    "stage": "Neutral",
+    "mom_12_1": 0.7471,
+    "dist_from_52w_high": -0.1397,
+    "dist_from_50dma": -0.0231,
+    "rsi_14": 49.93,
+    "days_above_50dma": 0,
+    "raw_composite": 62.97,
+    "penalty": 0.0,
+    "bonus": 0.0
+  },
+  "AMZN": {
+    "score": 55,
+    "stage": "No Trend",
+    "mom_12_1": 0.1951,
+    "dist_from_52w_high": -0.1584,
+    "dist_from_50dma": -0.0014,
+    "rsi_14": 53.76,
+    "days_above_50dma": 0,
+    "raw_composite": 54.58,
+    "penalty": 0.0,
+    "bonus": 0.0
+  },
+  "GOOGL": {
+    "score": 68,
+    "stage": "Trending",
+    "mom_12_1": 0.9861,
+    "dist_from_52w_high": -0.1106,
+    "dist_from_50dma": -0.0122,
+    "rsi_14": 54.91,
+    "days_above_50dma": 0,
+    "raw_composite": 68.05,
+    "penalty": 0.0,
+    "bonus": 0.0
+  },
+  "AVGO": {
+    "score": 74,
+    "stage": "No Trend",
+    "mom_12_1": 1.1587,
+    "dist_from_52w_high": -0.1881,
+    "dist_from_50dma": 0.0296,
+    "rsi_14": 57.94,
+    "days_above_50dma": 1,
+    "raw_composite": 64.11,
+    "penalty": 0.0,
+    "bonus": 10.0
+  },
+  "COST": {
+    "score": 53,
+    "stage": "Neutral",
+    "mom_12_1": -0.0317,
+    "dist_from_52w_high": -0.1113,
+    "dist_from_50dma": -0.0329,
+    "rsi_14": 41.44,
+    "days_above_50dma": 0,
+    "raw_composite": 52.71,
+    "penalty": 0.0,
+    "bonus": 0.0
+  },
+  "AMD": {
+    "score": 61,
+    "stage": "Stretched/Late",
+    "mom_12_1": 2.0284,
+    "dist_from_52w_high": -0.0302,
+    "dist_from_50dma": 0.4868,
+    "rsi_14": 71.57,
+    "days_above_50dma": 44,
+    "raw_composite": 89.23,
+    "penalty": 28.0,
+    "bonus": 0.0
+  },
+  "ASML": {
+    "score": 60,
+    "stage": "Neutral",
+    "mom_12_1": 1.0925,
+    "dist_from_52w_high": -0.1442,
+    "dist_from_50dma": -0.0608,
+    "rsi_14": 44.84,
+    "days_above_50dma": 0,
+    "raw_composite": 60.34,
+    "penalty": 0.0,
+    "bonus": 0.0
+  },
+  "ANET": {
+    "score": 63,
+    "stage": "Neutral",
+    "mom_12_1": 0.8646,
+    "dist_from_52w_high": -0.1752,
+    "dist_from_50dma": -0.0061,
+    "rsi_14": 53.29,
+    "days_above_50dma": 0,
+    "raw_composite": 63.03,
+    "penalty": 0.0,
+    "bonus": 0.0
+  }
+}

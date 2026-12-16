@@ -258,6 +258,66 @@ def stochastic_k(high: pd.Series, low: pd.Series, close: pd.Series,
     return (-k).fillna(0.0)
 
 
+# ════════════════════════════════════════════════════════════════════════
+# Momentum factors (used by score_momentum)
+#
+# Inverted convention vs. the oversold factors above: here HIGHER = stronger
+# uptrend / more momentum / more bullish for trend-following.
+# ════════════════════════════════════════════════════════════════════════
+
+
+def mom_12_1(close: pd.Series) -> pd.Series:
+    """12-month return excluding the most recent month (classic 12-1 momentum).
+
+    Standard academic definition: return from 12 months ago to 1 month ago. We measure
+    price at t-21 vs. price at t-252, intentionally EXCLUDING the most recent 21 trading
+    days (~1 month) because the recent stretch carries short-term mean-reversion noise.
+    """
+    return close.shift(21) / close.shift(252) - 1.0
+
+
+def dist_from_52w_high(close: pd.Series, window: int = 252) -> pd.Series:
+    """Proportional distance below the 52-week high, in [-1, 0].
+
+    0 = at the high; -0.30 = 30% below. Less-negative = stronger position.
+    """
+    hi = close.rolling(window, min_periods=20).max()
+    return close / hi.replace(0.0, np.nan) - 1.0
+
+
+def dist_from_50dma(close: pd.Series, period: int = 50) -> pd.Series:
+    """Proportional distance from the 50-day MA. Positive = above; negative = below."""
+    ma = sma(close, period)
+    return close / ma.replace(0.0, np.nan) - 1.0
+
+
+def rsi_health_band(close: pd.Series, period: int = 14) -> pd.Series:
+    """1.0 if RSI is in the [50, 75] health band (trending but not yet stretched), else 0.0.
+
+    Uses Wilder RSI (textbook) — distinct from the legacy rsi_sma used by mean reversion.
+    """
+    r = rsi_wilder(close, period)
+    in_band = (r >= 50.0) & (r <= 75.0)
+    return in_band.astype("float64")
+
+
+def golden_cross(close: pd.Series, fast: int = 50, slow: int = 200) -> pd.Series:
+    """1.0 if SMA(fast) > SMA(slow) AND SMA(fast) is rising vs. yesterday; else 0.0."""
+    fast_ma = sma(close, fast)
+    slow_ma = sma(close, slow)
+    rising = fast_ma > fast_ma.shift(1)
+    return ((fast_ma > slow_ma) & rising).astype("float64")
+
+
+def days_above_50dma(close: pd.Series, period: int = 50) -> pd.Series:
+    """Consecutive trading days price has stayed above its 50-day MA."""
+    ma = sma(close, period)
+    above = (close > ma).astype("int64")
+    # Reset counter on every day the streak breaks.
+    streak = above * (above.groupby((above != above.shift()).cumsum()).cumcount() + 1)
+    return streak.astype("float64")
+
+
 def cci(high: pd.Series, low: pd.Series, close: pd.Series, period: int = 20) -> pd.Series:
     """Commodity Channel Index. Negative values = oversold; CCI < -100 is the
     classic "deeply oversold" zone. Used by Group G3 as a hard entry gate."""
@@ -267,3 +327,86 @@ def cci(high: pd.Series, low: pd.Series, close: pd.Series, period: int = 20) -> 
         lambda x: float(np.mean(np.abs(x - x.mean()))), raw=False
     )
     return ((tp - ma) / (0.015 * md.replace(0.0, np.nan))).fillna(0.0)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Improved momentum factors (Phase 1 — risk-adjusted / cross-sectional core)
+#
+# These feed the "improved" MomentumConfig profile in momentum.py. They keep the
+# point-in-time contract (value at t uses only data <= t); the cross-sectional
+# z-scoring across the universe happens in momentum.py, not here.
+# ════════════════════════════════════════════════════════════════════════
+
+
+def realized_vol(close: pd.Series, window: int = 252, annualize: bool = True) -> pd.Series:
+    """Trailing realized volatility of daily returns (annualized by default)."""
+    daily = pct_change(close)
+    sd = daily.rolling(window, min_periods=max(20, window // 4)).std(ddof=1)
+    return sd * np.sqrt(252.0) if annualize else sd
+
+
+def vol_adjusted_return(close: pd.Series, lookback: int = 252, skip: int = 21,
+                        vol_window: int = 252) -> pd.Series:
+    """Risk-adjusted momentum: (return from t-lookback to t-skip) / realized vol.
+
+    The numerator is the classic 12-1 style return (skip the most recent ``skip`` days
+    to drop short-term reversal noise); the denominator is trailing annualized vol over
+    ``vol_window``, so a calm 30% mover ranks above a wild 30% mover. S&P's momentum
+    indices volatility-adjust momentum the same way. NaN where history is insufficient
+    or vol is zero.
+    """
+    raw = close.shift(skip) / close.shift(lookback) - 1.0
+    vol = realized_vol(close, vol_window, annualize=True)
+    return raw / vol.replace(0.0, np.nan)
+
+
+def relative_strength(close: pd.Series, bench_close: pd.Series | None,
+                      window: int = 126) -> pd.Series:
+    """Stock return minus benchmark return over ``window`` (excess price strength).
+
+    The benchmark is SPY today and a sector ETF once sector mapping exists. Positive =
+    the stock is outrunning its benchmark. Neutral (NaN) if no benchmark supplied.
+    """
+    if bench_close is None:
+        return pd.Series(np.nan, index=close.index)
+    b = bench_close.reindex(close.index).ffill()
+    stock_ret = close / close.shift(window) - 1.0
+    bench_ret = b / b.shift(window) - 1.0
+    return stock_ret - bench_ret
+
+
+def ma_distance_atr(close: pd.Series, ma_period: int = 20, atr_period: int = 20,
+                    high: pd.Series | None = None, low: pd.Series | None = None) -> pd.Series:
+    """Signed distance ABOVE a moving average in ATR units: (close - MA) / ATR.
+
+    Positive = stretched above the MA (overextended up); negative = below. The mirror
+    image of ``atr_distance`` (which measures dip depth below the MA). Volatility-
+    normalized so extension is comparable across calm and wild names.
+    """
+    ma = sma(close, ma_period)
+    if high is not None and low is not None:
+        a = atr(high, low, close, atr_period)
+    else:
+        a = close.diff().abs().ewm(alpha=1.0 / atr_period, adjust=False,
+                                   min_periods=atr_period).mean()
+    return (close - ma) / a.replace(0.0, np.nan)
+
+
+def n_day_return(close: pd.Series, n: int = 21) -> pd.Series:
+    """Simple trailing n-day return: close / close.shift(n) - 1."""
+    return close / close.shift(n) - 1.0
+
+
+def trailing_percentile(series: pd.Series, window: int = 252,
+                        min_periods: int | None = None) -> pd.Series:
+    """Own-history percentile rank of the current value within its trailing window, in [0,1].
+
+    1.0 = the current value is the highest in the window; 0.0 = the lowest. Point-in-time
+    safe (rolling is inclusive of t and never looks ahead). Used to put each overextension
+    input on a common 0–1 scale before the weighted blend.
+    """
+    if min_periods is None:
+        min_periods = max(20, window // 4)
+    return series.rolling(window, min_periods=min_periods).apply(
+        lambda a: float((a[-1] >= a).mean()) if np.isfinite(a[-1]) else np.nan, raw=True
+    )
