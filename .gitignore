@@ -14,6 +14,13 @@ venv/
 # Scratch / one-off scripts
 Backtesting/fetch_missing.py
 
+# Momentum tab runtime data (user state, cache, backups)
+backend/data/momentum_positions.json
+backend/data/momentum_positions.json.bak
+backend/data/momentum_positions.json.tmp
+backend/data/momentum_scores_cache.parquet
+backend/data/momentum_scores_cache.parquet.tmp
+
 # Node
 node_modules/
 dist/
@@ -24,3 +31,10 @@ dist/
 Thumbs.db
 .vscode/*
 !.vscode/tasks.json
+
+# Backtest data cache and scratch artifacts
+Backtesting/.cache/
+backend/data/cache/
+backend/data/sector_cache.json
+*_tmp.html
+longyield_paras.txt
