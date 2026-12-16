@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { fetchDashboard, clearCache } from "../api/client";
 import StockTable from "../components/StockTable";
 import BacktestSection from "../components/BacktestSection";
+import Tabs from "../components/Tabs";
+import MomentumPanel from "../components/MomentumPanel";
 
 function formatTimestamp(value) {
   if (!value) {
@@ -141,33 +143,51 @@ export default function DashboardPage() {
 
       {errorMessage ? <div className="error-banner reveal-up">{errorMessage}</div> : null}
 
-      {!!apiErrors.length && (
-        <section className="warning-panel reveal-up">
-          <h2>Data Source Warnings</h2>
-          <ul>
-            {apiErrors.map((error) => (
-              <li key={error.symbol}>
-                <strong>{error.symbol}</strong>: {error.message}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <Tabs
+        defaultKey="mean-reversion"
+        tabs={[
+          {
+            key: "mean-reversion",
+            label: "Mean Reversion",
+            render: () => (
+              <>
+                {!!apiErrors.length && (
+                  <section className="warning-panel reveal-up">
+                    <h2>Data Source Warnings</h2>
+                    <ul>
+                      {apiErrors.map((error) => (
+                        <li key={error.symbol}>
+                          <strong>{error.symbol}</strong>: {error.message}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
 
-      <section className="panel reveal-up delay-1">
-        <div className="panel-head">
-          <h2>Dip Table</h2>
-          <p>Sort columns and open any ticker for a one-year trend breakdown.</p>
-        </div>
+                <section className="panel reveal-up delay-1">
+                  <div className="panel-head">
+                    <h2>Dip Table</h2>
+                    <p>Sort columns and open any ticker for a one-year trend breakdown.</p>
+                  </div>
 
-        {isLoading ? (
-          <div className="loading-state">Loading stock data...</div>
-        ) : (
-          <StockTable stocks={stocks} onSelectSymbol={(symbol) => navigate(`/stock/${symbol}`)} />
-        )}
-      </section>
+                  {isLoading ? (
+                    <div className="loading-state">Loading stock data...</div>
+                  ) : (
+                    <StockTable stocks={stocks} onSelectSymbol={(symbol) => navigate(`/stock/${symbol}`)} />
+                  )}
+                </section>
 
-      <BacktestSection />
+                <BacktestSection />
+              </>
+            ),
+          },
+          {
+            key: "momentum",
+            label: "Momentum",
+            render: () => <MomentumPanel />,
+          },
+        ]}
+      />
     </main>
   );
 }
