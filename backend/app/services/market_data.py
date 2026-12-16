@@ -611,3 +611,101 @@ class MarketDataService:
         except Exception:
             pass
         return None
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Live price helpers (module-level, no class state needed)
+# ════════════════════════════════════════════════════════════════════════
+
+_NY = timezone(timedelta(hours=-5))  # ET standard; close enough for open/close check
+_MARKET_OPEN_HOUR = 9
+_MARKET_OPEN_MINUTE = 30
+_MARKET_CLOSE_HOUR = 16
+
+
+def is_market_open() -> bool:
+    """Return True if US equity market is currently open (Mon–Fri, 09:30–16:00 ET).
+
+    Ignores holidays — good enough for a "use live vs close" heuristic.
+    """
+    # Use UTC and shift to approximate ET (handles DST conservatively).
+    try:
+        import zoneinfo
+        ny = zoneinfo.ZoneInfo("America/New_York")
+        now_ny = datetime.now(tz=ny)
+    except Exception:
+        # Fallback: UTC-5 (standard time; pre-market shows live prices anyway)
+        now_ny = datetime.now(tz=timezone.utc).astimezone(timezone(timedelta(hours=-5)))
+
+    if now_ny.weekday() >= 5:  # Saturday=5, Sunday=6
+        return False
+    open_time = now_ny.replace(hour=_MARKET_OPEN_HOUR, minute=_MARKET_OPEN_MINUTE, second=0, microsecond=0)
+    close_time = now_ny.replace(hour=_MARKET_CLOSE_HOUR, minute=0, second=0, microsecond=0)
+    return open_time <= now_ny < close_time
+
+
+def fetch_live_prices_batch(symbols: list[str]) -> dict[str, float]:
+    """Fetch real-time prices for a batch of symbols via yfinance fast_info.
+
+    Returns a dict of {symbol: price}; symbols that fail are omitted.
+    Uses a single yf.download("1d") call for efficiency when >1 symbol.
+    Falls back to per-ticker fast_info on download failure.
+    """
+    if not symbols:
+        return {}
+
+    result: dict[str, float] = {}
+
+    # Primary: batch download of the last 2 days at 1d interval — current day's
+    # bar is partial during market hours and reflects the live last price.
+    try:
+        raw = yf.download(
+            symbols,
+            period="2d",
+            interval="1d",
+            auto_adjust=True,
+            progress=False,
+            threads=True,
+        )
+        close = raw.get("Close") if isinstance(raw, pd.DataFrame) else None
+        if close is not None:
+            if len(symbols) == 1:
+                # Single symbol: close is a Series
+                series = close.dropna()
+                if not series.empty:
+                    price = series.iloc[-1]
+                    if math.isfinite(float(price)) and float(price) > 0:
+                        result[symbols[0].upper()] = round(float(price), 2)
+            else:
+                for sym in symbols:
+                    col = close.get(sym.upper()) if hasattr(close, "get") else close.get(sym)
+                    if col is None:
+                        col = close.get(sym)
+                    if col is not None:
+                        series = col.dropna()
+                        if not series.empty:
+                            price = series.iloc[-1]
+                            if math.isfinite(float(price)) and float(price) > 0:
+                                result[sym.upper()] = round(float(price), 2)
+    except Exception:
+        pass
+
+    # Fallback: per-ticker fast_info for anything missed above
+    missing = [s for s in symbols if s.upper() not in result]
+    for sym in missing:
+        try:
+            fi = yf.Ticker(sym).fast_info
+            for attr in ("last_price", "regular_market_price"):
+                val = getattr(fi, attr, None)
+                if val is not None:
+                    try:
+                        f = float(val)
+                        if math.isfinite(f) and f > 0:
+                            result[sym.upper()] = round(f, 2)
+                            break
+                    except (TypeError, ValueError):
+                        pass
+        except Exception:
+            pass
+
+    return result
