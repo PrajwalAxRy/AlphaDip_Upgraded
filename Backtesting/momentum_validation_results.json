@@ -1,0 +1,121 @@
+{
+  "ablation": {
+    "P0_legacy": {
+      "n_trades": 210,
+      "cagr": 0.0873,
+      "sharpe_net": 0.932,
+      "max_drawdown": -0.1521,
+      "win_rate": 0.5238,
+      "expectancy": 0.0326,
+      "avg_holding_days": 41.0,
+      "turnover_ratio": 59.15,
+      "final_equity": 188670.74
+    },
+    "P1_improved_price": {
+      "n_trades": 131,
+      "cagr": 0.069,
+      "sharpe_net": 0.708,
+      "max_drawdown": -0.1628,
+      "win_rate": 0.4351,
+      "expectancy": 0.0473,
+      "avg_holding_days": 70.1,
+      "turnover_ratio": 31.67,
+      "final_equity": 165827.63
+    },
+    "P3_plus_revision": {
+      "n_trades": 131,
+      "cagr": 0.069,
+      "sharpe_net": 0.708,
+      "max_drawdown": -0.1628,
+      "win_rate": 0.4351,
+      "expectancy": 0.0473,
+      "avg_holding_days": 70.1,
+      "turnover_ratio": 31.67,
+      "final_equity": 165827.63
+    },
+    "P4_plus_quality_valuation": {
+      "n_trades": 131,
+      "cagr": 0.069,
+      "sharpe_net": 0.708,
+      "max_drawdown": -0.1628,
+      "win_rate": 0.4351,
+      "expectancy": 0.0473,
+      "avg_holding_days": 70.1,
+      "turnover_ratio": 31.67,
+      "final_equity": 165827.63
+    }
+  },
+  "cost_stress": {
+    "0bps_per_side_total": {
+      "n_trades": 131,
+      "cagr": 0.071,
+      "sharpe_net": 0.727,
+      "max_drawdown": -0.1597,
+      "win_rate": 0.4427,
+      "expectancy": 0.0486,
+      "avg_holding_days": 70.1,
+      "turnover_ratio": 31.93,
+      "final_equity": 168195.5
+    },
+    "10bps_per_side_total": {
+      "n_trades": 131,
+      "cagr": 0.0676,
+      "sharpe_net": 0.696,
+      "max_drawdown": -0.1649,
+      "win_rate": 0.4351,
+      "expectancy": 0.0465,
+      "avg_holding_days": 70.1,
+      "turnover_ratio": 31.5,
+      "final_equity": 164268.57
+    },
+    "25bps_per_side_total": {
+      "n_trades": 131,
+      "cagr": 0.0627,
+      "sharpe_net": 0.65,
+      "max_drawdown": -0.1726,
+      "win_rate": 0.4275,
+      "expectancy": 0.0435,
+      "avg_holding_days": 70.1,
+      "turnover_ratio": 30.87,
+      "final_equity": 158558.25
+    },
+    "50bps_per_side_total": {
+      "n_trades": 131,
+      "cagr": 0.0545,
+      "sharpe_net": 0.573,
+      "max_drawdown": -0.1855,
+      "win_rate": 0.4122,
+      "expectancy": 0.0385,
+      "avg_holding_days": 70.1,
+      "turnover_ratio": 29.86,
+      "final_equity": 149500.87
+    }
+  },
+  "regimes": {
+    "2022_drawdown": {
+      "note": "no data in window"
+    },
+    "2023_2024_recovery": {
+      "n_trades": 21,
+      "cagr": 0.0737,
+      "sharpe_net": 0.98,
+      "max_drawdown": -0.0655,
+      "win_rate": 0.5714,
+      "expectancy": 0.0657,
+      "avg_holding_days": 70.0,
+      "turnover_ratio": 3.45,
+      "final_equity": 115185.77
+    },
+    "full_sample": {
+      "n_trades": 131,
+      "cagr": 0.069,
+      "sharpe_net": 0.708,
+      "max_drawdown": -0.1628,
+      "win_rate": 0.4351,
+      "expectancy": 0.0473,
+      "avg_holding_days": 70.1,
+      "turnover_ratio": 31.67,
+      "final_equity": 165827.63
+    }
+  }
+}

@@ -105,6 +105,89 @@ def fetch_data(
     return data
 
 
+def fetch_data_batch(
+    tickers: list[str],
+    start: str,
+    end: str,
+    *,
+    batch_size: int = 60,
+    use_cache: bool = True,
+) -> dict[str, pd.DataFrame]:
+    """Fast bulk fetch via ``yf.download`` (many tickers per call).
+
+    For a large universe with many DELISTED names, per-ticker fetching wastes minutes on
+    retry/back-off for each empty response. Batch download pulls a whole chunk in one call;
+    delisted names simply come back empty and are skipped — no per-name penalty. Non-empty
+    frames are cached per ticker (same cache as ``fetch_data``).
+    """
+    all_tickers = list(dict.fromkeys(tickers + [config.BENCHMARK]))
+    if use_cache:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+
+    data: dict[str, pd.DataFrame] = {}
+    to_fetch: list[str] = []
+    for t in all_tickers:
+        cache_path = os.path.join(CACHE_DIR, f"{t}.parquet")
+        if use_cache and os.path.exists(cache_path):
+            df = pd.read_parquet(cache_path)
+            if len(df) >= config.MIN_DATA_DAYS:
+                data[t] = df
+                continue
+        to_fetch.append(t)
+
+    print(f"Batch-fetching {len(to_fetch)} tickers ({len(data)} cached) "
+          f"{start} → {end} ...")
+
+    def _store(ticker: str, raw: pd.DataFrame) -> None:
+        if raw is None or raw.empty:
+            return
+        df = raw.rename(columns={"Open": "open", "High": "high", "Low": "low",
+                                 "Close": "close", "Volume": "volume"})
+        keep = [c for c in ("open", "high", "low", "close", "volume") if c in df.columns]
+        if "close" not in keep:
+            return
+        df = df[keep].dropna()
+        df = df.sort_index()
+        df.index.name = "date"
+        if len(df) < config.MIN_DATA_DAYS:
+            return
+        data[ticker] = df
+        if use_cache:
+            try:
+                df.to_parquet(os.path.join(CACHE_DIR, f"{ticker}.parquet"))
+            except Exception:  # noqa: BLE001
+                pass
+
+    for i in range(0, len(to_fetch), batch_size):
+        chunk = to_fetch[i:i + batch_size]
+        try:
+            raw = yf.download(chunk, start=start, end=end, auto_adjust=True,
+                              group_by="ticker", threads=True, progress=False)
+        except Exception as e:  # noqa: BLE001
+            print(f"  batch {i//batch_size} failed: {str(e)[:60]}")
+            time.sleep(5)
+            continue
+        if raw is None or raw.empty:
+            print(f"  batch {i//batch_size}: empty")
+            continue
+        if isinstance(raw.columns, pd.MultiIndex):
+            present = {c[0] for c in raw.columns}
+            for t in chunk:
+                if t in present:
+                    _store(t, raw[t])
+        else:
+            # Single surviving ticker -> flat columns.
+            only = [t for t in chunk]
+            _store(only[0], raw)
+        got = sum(1 for t in chunk if t in data)
+        print(f"  batch {i//batch_size+1}/{(len(to_fetch)+batch_size-1)//batch_size}: "
+              f"{got}/{len(chunk)} have data")
+        time.sleep(1.0)
+
+    print(f"Batch fetch complete: {len(data)} of {len(all_tickers)} tickers have data.")
+    return data
+
+
 def get_last_trading_days(
     date_index: pd.DatetimeIndex,
     start: str,
